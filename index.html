@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publication Analytics — Masita Dwi Mandini Manessa</title>
+  <script src="assets/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --panel: #fff;
+      --border: #e6e5df;
+      --ink: #1b2d29;
+      --muted: #77817c;
+      --green: #2e7661;
+      --cyan: #327b92;
+      --yellow: #b57928;
+      --orange: #c56f4c;
+      --purple: #76659a;
+      --oa-closed: #d8a16b;
+      --shadow: 0 8px 28px rgba(30, 45, 39, .055);
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #111915;
+      --panel: #1a241f;
+      --border: #2e3b34;
+      --ink: #e8eee8;
+      --muted: #a1aea5;
+      --green: #83c6a5;
+      --cyan: #83c5d8;
+      --yellow: #e0b56d;
+      --orange: #e09b78;
+      --purple: #b7a5da;
+      --oa-closed: #d7a16d;
+      --shadow: 0 8px 28px rgba(0, 0, 0, .18);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: relative;
+      padding: 60px 28px 58px;
+      color: #f5f6ef;
+      background:
+        radial-gradient(ellipse at 86% 12%, rgba(128, 164, 117, .25), transparent 34%),
+        linear-gradient(115deg, #173b34, #102923 70%);
+    }
+    header::after {
+      position: absolute;
+      top: -230px;
+      right: -100px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(222, 237, 220, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(222, 237, 220, .025), 0 0 0 100px rgba(222, 237, 220, .02);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 1320px; margin: auto; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #b9d1c2;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .theme-toggle {
+      padding: 8px 11px;
+      border: 1px solid rgba(226,239,227,.25);
+      border-radius: 9px;
+      color: #e7eee8;
+      background: rgba(255,255,255,.07);
+      font: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .theme-toggle:hover { border-color: rgba(226,239,227,.5); background: rgba(255,255,255,.13); }
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #a7ce8c;
+      box-shadow: 0 0 12px rgba(167, 206, 140, .8);
+      content: "";
+    }
+    .hero-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 21px; }
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
+      letter-spacing: -.8px;
+      line-height: 1.12;
+    }
+    h1 span { color: #c1d5b6; }
+    header p { margin: 12px 0 0; color: #c1d0c8; font-size: 14px; }
+    .source-note {
+      flex: 0 0 auto;
+      min-width: 190px;
+      padding: 15px 18px;
+      border: 1px solid rgba(226, 239, 227, .2);
+      border-radius: 12px;
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(8px);
+    }
+    .source-note span, .source-note small {
+      display: block;
+      color: #b9d1c2;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.15px;
+      text-transform: uppercase;
+    }
+    .source-note strong {
+      display: block;
+      margin: 6px 0 3px;
+      color: #f5f6ef;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29px;
+      font-weight: 500;
+    }
+    .source-note small { color: #d3ded5; font-size: 10px; font-weight: 500; letter-spacing: .2px; text-transform: none; }
+    .kpi {
+      position: relative;
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .kpi:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(30,45,39,.1); }
+    .kpi::before {
+      position: absolute;
+      top: 0;
+      left: 18px;
+      right: 18px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--metric-color);
+      content: "";
+    }
+    .kpi::after {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--metric-color);
+      background: var(--metric-tint);
+      content: attr(data-mark);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+    .kpi[data-tone="blue"] { --metric-color: #327b92; --metric-tint: #eaf3f5; }
+    .kpi[data-tone="green"] { --metric-color: #2e7661; --metric-tint: #eaf3ee; }
+    .kpi[data-tone="violet"] { --metric-color: #76659a; --metric-tint: #f0edf5; }
+    .kpi[data-tone="gold"] { --metric-color: #b57928; --metric-tint: #f8f1e6; }
+    :root[data-theme="dark"] .kpi[data-tone="blue"] { --metric-color: #83c5d8; --metric-tint: #243941; }
+    :root[data-theme="dark"] .kpi[data-tone="green"] { --metric-color: #83c6a5; --metric-tint: #263b32; }
+    :root[data-theme="dark"] .kpi[data-tone="violet"] { --metric-color: #b7a5da; --metric-tint: #352e41; }
+    :root[data-theme="dark"] .kpi[data-tone="gold"] { --metric-color: #e0b56d; --metric-tint: #403626; }
+    .kpi .value { color: var(--metric-color); }
+    .panel { transition: box-shadow .18s ease; }
+    .panel:hover { box-shadow: 0 12px 32px rgba(30,45,39,.075); }
+    .filter-select {
+      width: auto;
+      min-width: 125px;
+      padding: 10px 30px 10px 12px;
+      border: 1px solid #dedfd9;
+      border-radius: 9px;
+      color: var(--ink);
+      background: #fbfbf9;
+      font: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+    .filter-select:focus { border-color: #6b9b88; box-shadow: 0 0 0 3px rgba(46,118,97,.1); }
+    .result-count { color: var(--muted); font-size: 11px; }
+    .result-count strong { color: var(--ink); }
+    :root[data-theme="dark"] .panel h2 { color: #b9c7bd; }
+    :root[data-theme="dark"] .bar-label { color: #c4cec6; }
+    :root[data-theme="dark"] .bar-track { background: #2a3730; }
+    :root[data-theme="dark"] .top-list li { border-color: #2b3931; }
+    :root[data-theme="dark"] .top-list li::before { color: #a5d6bd; background: #263b32; }
+    :root[data-theme="dark"] .top-list .title { color: #e1e9e2; }
+    :root[data-theme="dark"] .top-list .title small { color: #a1aea5; }
+    :root[data-theme="dark"] .oa-dot { background: #83c6a5; }
+    :root[data-theme="dark"] .closed-dot { background: #d7a16d; }
+    :root[data-theme="dark"] input,
+    :root[data-theme="dark"] .filter-select { border-color: #3a4940; color: var(--ink); background: #151e19; }
+    :root[data-theme="dark"] .action-button { border-color: #3b5748; color: #bce2cc; background: #24382e; }
+    :root[data-theme="dark"] .action-button:hover { background: #2c4638; }
+    :root[data-theme="dark"] .publication-row { border-color: #2b3931; }
+    :root[data-theme="dark"] .publication-title { color: #e1e9e2; }
+    main { max-width: 1370px; margin: auto; padding: 0 24px 30px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 20px 0 18px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      min-width: 0;
+      box-shadow: var(--shadow);
+    }
+    .kpi { padding: 17px 19px; }
+    .kpi .label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .kpi .value { margin-top: 7px; color: var(--ink); font-size: 30px; font-weight: 700; letter-spacing: -.8px; }
+    .kpi small { color: var(--muted); font-size: 11px; }
+    .cyan { color: var(--cyan); }
+    .green { color: var(--green); }
+    .yellow { color: var(--yellow); }
+    .purple { color: var(--purple); }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .thirds {
+      display: grid;
+      grid-template-columns: minmax(240px, .95fr) minmax(300px, 1.3fr) minmax(240px, .95fr);
+      gap: 16px;
+    }
+    .panel h2 {
+      margin: 0 0 18px;
+      color: #68756e;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 1.25px;
+      text-transform: uppercase;
+    }
+    .chart { height: 290px; position: relative; }
+    svg { width: 100%; height: 100%; display: block; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 12px; }
+    .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+    .bar-row { margin: 15px 0; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #495650;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .bar-label strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .venue-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { height: 7px; background: #eeefeb; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width .5s ease; }
+    .legend-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
+    .oa-dot { background: var(--green); }
+    .closed-dot { background: var(--oa-closed); }
+    .top-list { list-style: none; margin: 0; padding: 0; counter-reset: rank; }
+    .top-list li {
+      counter-increment: rank;
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      padding: 11px 0;
+      border-bottom: 1px solid #eff0ec;
+      font-size: 11px;
+    }
+    .top-list li::before {
+      content: counter(rank);
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 7px;
+      color: var(--green);
+      background: #edf4ef;
+      font-size: 10px;
+      font-weight: 750;
+    }
+    .top-list .title { color: #35423c; line-height: 1.5; }
+    .top-list .title small { color: #87918a; font-size: 10px; white-space: nowrap; }
+    .top-list .count { color: var(--green); font-size: 11px; font-weight: 750; white-space: nowrap; }
+    .oa-wrap {
+      display: grid;
+      grid-template-columns: minmax(120px, 150px) 1fr;
+      align-items: center;
+      min-height: 240px;
+      gap: 14px;
+    }
+    .donut {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      margin: auto;
+      position: relative;
+    }
+    .donut::after {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      background: var(--panel);
+    }
+    .oa-center {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .oa-center small { margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 600; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .toolbar-actions { display: flex; gap: 8px; }
+    input {
+      width: 300px;
+      max-width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #dedfd9;
+      border-radius: 9px;
+      background: #fbfbf9;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+    input:focus { border-color: #6b9b88; box-shadow: 0 0 0 3px rgba(46,118,97,.1); }
+    input::placeholder { color: #9aa39d; }
+    .action-button {
+      padding: 9px 13px;
+      border: 1px solid #d5e2d9;
+      border-radius: 9px;
+      background: #edf4ef;
+      color: #28614e;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action-button:hover { background: #e0ede4; }
+    .chart canvas { max-height: 290px; }
+    .publication-row {
+      display: grid;
+      grid-template-columns: 65px minmax(0, 1fr) 92px;
+      gap: 14px;
+      align-items: start;
+      padding: 15px 4px;
+      border-top: 1px solid #eff0ec;
+    }
+    .publication-year { padding-top: 2px; color: var(--green); font-size: 12px; font-weight: 750; }
+    .publication-title { color: #293b34; font-size: 13px; font-weight: 650; line-height: 1.45; text-decoration: none; }
+    .publication-title:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .publication-meta { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .publication-citations { color: var(--green); text-align: right; font-size: 11px; white-space: nowrap; }
+    .publication-citations strong { display: block; font-size: 14px; }
+    .empty-state { padding: 24px 0; color: var(--muted); font-size: 13px; text-align: center; }
+    footer { color: var(--muted); padding: 24px; font-size: 11px; text-align: center; }
+    @media (max-width: 1050px) {
+      .kpis { grid-template-columns: repeat(3, 1fr); }
+      .grid { grid-template-columns: 1.2fr 1fr; }
+      .thirds { grid-template-columns: repeat(2, 1fr); }
+      .thirds > :last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      header { padding: 48px 20px 48px; }
+      header::after { top: -300px; right: -300px; }
+      .hero-row { align-items: start; flex-direction: column; }
+      .source-note { display: none; }
+      main { padding: 0 14px 20px; }
+      .kpis { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .kpi { padding: 14px; }
+      .kpi .value { font-size: 25px; }
+      .grid, .thirds { grid-template-columns: 1fr; gap: 12px; }
+      .thirds > :last-child { grid-column: auto; }
+      .panel { padding: 17px; }
+      .oa-wrap { grid-template-columns: 130px 1fr; }
+      .donut { width: 120px; height: 120px; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .toolbar-actions { width: 100%; flex-wrap: wrap; }
+      .toolbar-actions input { min-width: 100%; flex: 1 1 100%; }
+      .filter-select { flex: 1; }
+      .publication-row { grid-template-columns: 48px minmax(0, 1fr); gap: 9px; }
+      .publication-citations { grid-column: 2; text-align: left; }
+      .publication-citations strong { display: inline; margin-right: 4px; }
+    }
+    @media (max-width: 390px) {
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .oa-wrap { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="eyebrow">Ringkasan bibliometrik · OpenAlex</div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti ke mode gelap">◐ <span id="themeLabel">Mode gelap</span></button>
+      </div>
+      <div class="hero-row">
+        <div>
+          <h1>Jejak publikasi<br><span>Masita Dwi Mandini Manessa</span></h1>
+          <p>Produktivitas riset, dampak sitasi, dan akses publikasi dalam satu tampilan.</p>
+        </div>
+        <div class="source-note">
+          <span>Tahun paling produktif</span>
+          <strong id="peakYear">—</strong>
+          <small id="peakYearDetail">Menghitung dari data publikasi</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Produktivitas & dampak sitasi per tahun</h2>
+        <div class="chart" id="trendChart"></div>
+      </section>
+      <section class="panel">
+        <h2>Komposisi jenis publikasi</h2>
+        <div id="typeBars"></div>
+      </section>
+    </div>
+
+    <div class="thirds">
+      <section class="panel">
+        <h2>Open access</h2>
+        <div class="oa-wrap" id="oaChart"></div>
+      </section>
+      <section class="panel">
+        <h2>Karya dengan sitasi tertinggi</h2>
+        <ol class="top-list" id="topCitations"></ol>
+      </section>
+      <section class="panel">
+        <h2>Venue teratas</h2>
+        <div id="venueBars"></div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Daftar publikasi</h2>
+      <div class="toolbar">
+        <span id="publicationCount" class="result-count"></span>
+        <div class="toolbar-actions">
+          <input id="search" type="search" placeholder="Cari judul, venue, atau DOI">
+          <select class="filter-select" id="yearFilter" aria-label="Filter tahun">
+            <option value="">Semua tahun</option>
+          </select>
+          <select class="filter-select" id="typeFilter" aria-label="Filter jenis publikasi">
+            <option value="">Semua jenis</option>
+          </select>
+          <button class="action-button" type="button" onclick="exportCSV()">Ekspor CSV</button>
+        </div>
+      </div>
+      <div id="latestList"></div>
+    </section>
+  </main>
+
+  <footer>Visualisasi ini menggunakan data publikasi lokal dan bukan indeks sitasi real-time.</footer>
+
+  <script>
+    let publications = [];
+    const escapeHtml = (value) => String(value ?? '')
+      .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    const number = (value) => new Intl.NumberFormat('id-ID').format(value);
+
+    function exportCSV() {
+      const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'penulis', 'sitasi', 'doi', 'open_access', 'url'];
+      const csvEscape = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
+      const csv = [
+        fields.join(','),
+        ...getFilteredPublications().map(row => fields.map(field => csvEscape(row[field])).join(','))
+      ].join('\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'publikasi_manessa_filtered.csv';
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      document.getElementById('themeLabel').textContent = isDark ? 'Mode terang' : 'Mode gelap';
+      document.getElementById('themeToggle').setAttribute(
+        'aria-label',
+        isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'
+      );
+      if (publications.length) {
+        renderTrend();
+        renderTypes();
+        renderOA();
+        renderVenues();
+      }
+    }
+
+    function toggleTheme() {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+    }
+
+    async function loadData() {
+      try {
+        const response = await fetch('/api/publications');
+        if (!response.ok) throw new Error(`API publikasi mengembalikan ${response.status}`);
+        publications = await response.json();
+      } catch (apiError) {
+        const response = await fetch('publications.json');
+        if (!response.ok) {
+          throw new Error(`API dan data lokal gagal dimuat (${apiError.message}; HTTP ${response.status})`);
+        }
+        publications = await response.json();
+      }
+      render();
+    }
+
+    function hIndex(rows) {
+      const cites = rows.map(r => Number(r.sitasi) || 0).sort((a, b) => b - a);
+      let h = 0;
+      cites.forEach((count, index) => {
+        if (count >= index + 1) h = index + 1;
+      });
+      return h;
+    }
+
+    function render() {
+      const total = publications.length;
+      const citations = publications.reduce((sum, r) => sum + (Number(r.sitasi) || 0), 0);
+      const years = publications.map(r => Number(r.tahun)).filter(Boolean);
+      const oa = publications.filter(r => r.open_access === true).length;
+      const doiCount = publications.filter(r => r.doi).length;
+      const byYear = {};
+      years.forEach(year => { byYear[year] = (byYear[year] || 0) + 1; });
+      const peak = Object.entries(byYear).sort((a, b) => Number(b[1]) - Number(a[1]) || Number(b[0]) - Number(a[0]))[0];
+      document.getElementById('peakYear').textContent = peak?.[0] || '—';
+      document.getElementById('peakYearDetail').textContent = peak
+        ? `${number(peak[1])} publikasi tercatat`
+        : 'Belum ada data tahun';
+      document.getElementById('kpis').innerHTML = `
+        <div class="panel kpi" data-tone="blue" data-mark="PUB"><div class="label">Total publikasi</div><div class="value">${number(total)}</div><small>${years.length ? `${Math.min(...years)}–${Math.max(...years)}` : 'Rentang tahun tidak tersedia'}</small></div>
+        <div class="panel kpi" data-tone="green" data-mark="CIT"><div class="label">Total sitasi</div><div class="value">${number(citations)}</div><small>Akumulasi sitasi dalam dataset</small></div>
+        <div class="panel kpi" data-tone="violet" data-mark="H"><div class="label">H-index perkiraan</div><div class="value">${hIndex(publications)}</div><small>Berdasarkan sitasi OpenAlex</small></div>
+        <div class="panel kpi" data-tone="gold" data-mark="OA"><div class="label">Open access</div><div class="value">${number(oa)}</div><small>${total ? (oa / total * 100).toFixed(1) : 0}% dari total publikasi</small></div>
+        <div class="panel kpi" data-tone="blue" data-mark="DOI"><div class="label">DOI tersedia</div><div class="value">${number(doiCount)}</div><small>${total ? (doiCount / total * 100).toFixed(1) : 0}% dari total publikasi</small></div>
+      `;
+      populateFilters();
+      renderTrend();
+      renderTypes();
+      renderOA();
+      renderTopCitations();
+      renderVenues();
+      const refreshList = () => renderLatest();
+      ['search', 'yearFilter', 'typeFilter'].forEach(id => {
+        document.getElementById(id).addEventListener('input', refreshList);
+        document.getElementById(id).addEventListener('change', refreshList);
+      });
+      refreshList();
+    }
+
+    function populateFilters() {
+      const years = [...new Set(publications.map(row => Number(row.tahun)).filter(Boolean))]
+        .sort((a, b) => b - a);
+      const yearFilter = document.getElementById('yearFilter');
+      const typeFilter = document.getElementById('typeFilter');
+      yearFilter.innerHTML = '<option value="">Semua tahun</option>' +
+        years.map(year => `<option value="${year}">${year}</option>`).join('');
+      typeFilter.innerHTML = '<option value="">Semua jenis</option>' +
+        countField('jenis').map(([type]) =>
+          `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`
+        ).join('');
+    }
+
+    function renderTrend() {
+      const palette = getComputedStyle(document.documentElement);
+      const muted = palette.getPropertyValue('--muted').trim();
+      const border = palette.getPropertyValue('--border').trim();
+      const pubByYear = {};
+      const citeByYear = {};
+      publications.forEach(row => {
+        const year = Number(row.tahun);
+        if (!year) return;
+        pubByYear[year] = (pubByYear[year] || 0) + 1;
+        citeByYear[year] = (citeByYear[year] || 0) + (Number(row.sitasi) || 0);
+      });
+      const years = Object.keys(pubByYear).map(Number).sort((a, b) => a - b);
+      const pubs = years.map(y => pubByYear[y] || 0);
+      const cites = years.map(y => citeByYear[y] || 0);
+      const chartHost = document.getElementById('trendChart');
+      chartHost.innerHTML = '<canvas id="trendCanvas"></canvas>';
+      if (window.trendChartInstance) window.trendChartInstance.destroy();
+      window.trendChartInstance = new Chart(document.getElementById('trendCanvas'), {
+        type: 'line',
+        data: {
+          labels: years,
+          datasets: [
+            {
+              label: 'Publikasi',
+              data: pubs,
+              borderColor: palette.getPropertyValue('--cyan').trim(),
+              backgroundColor: 'rgba(50,123,146,.10)',
+              fill: true,
+              tension: .35,
+              pointRadius: 3,
+              pointHoverRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Sitasi',
+              data: cites,
+              borderColor: palette.getPropertyValue('--green').trim(),
+              backgroundColor: 'rgba(46,118,97,.06)',
+              fill: true,
+              tension: .35,
+              pointRadius: 2,
+              pointHoverRadius: 5,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: muted, usePointStyle: true, boxWidth: 8, boxHeight: 8 } },
+            tooltip: { backgroundColor: '#203b32', titleColor: '#fff', bodyColor: '#e5eee7', padding: 11, cornerRadius: 8 }
+          },
+          scales: {
+            x: { ticks: { color: muted }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: muted, precision: 0 }, grid: { color: border }, border: { display: false } },
+            y1: { beginAtZero: true, position: 'right', ticks: { color: muted, precision: 0 }, grid: { drawOnChartArea: false }, border: { display: false } }
+          }
+        }
+      });
+    }
+
+    function countField(field) {
+      const counts = {};
+      publications.forEach(row => {
+        const value = row[field] || 'Tidak diketahui';
+        counts[value] = (counts[value] || 0) + 1;
+      });
+      return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    }
+
+    function renderTypes() {
+      const data = countField('jenis');
+      const max = Math.max(...data.map(([, value]) => value), 1);
+      const palette = getComputedStyle(document.documentElement);
+      const colors = ['--cyan', '--green', '--yellow', '--purple', '--orange', '--muted']
+        .map(name => palette.getPropertyValue(name).trim());
+      document.getElementById('typeBars').innerHTML = data.map(([label, value], i) => `
+        <div class="bar-row">
+          <div class="bar-label"><span>${escapeHtml(label)}</span><strong>${value}</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${value/max*100}%;background:${colors[i % colors.length]}"></div></div>
+        </div>`).join('');
+    }
+
+    function renderOA() {
+      const oa = publications.filter(r => r.open_access === true).length;
+      const closed = publications.length - oa;
+      const oaPercent = publications.length ? oa / publications.length * 100 : 0;
+      const palette = getComputedStyle(document.documentElement);
+      const green = palette.getPropertyValue('--green').trim();
+      const closedColor = palette.getPropertyValue('--oa-closed').trim();
+      document.getElementById('oaChart').innerHTML = `
+        <div class="donut" style="background:conic-gradient(${green} 0 ${oaPercent}%, ${closedColor} ${oaPercent}% 100%)">
+          <div class="oa-center">${oaPercent.toFixed(1)}%<small>open access</small></div>
+        </div>
+        <div>
+          <div class="bar-row"><div class="bar-label"><span><i class="legend-dot oa-dot"></i> Open access</span><strong>${oa}</strong></div></div>
+          <div class="bar-row"><div class="bar-label"><span><i class="legend-dot closed-dot"></i> Tidak terbuka</span><strong>${closed}</strong></div></div>
+        </div>`;
+    }
+
+    function renderTopCitations() {
+      const top = [...publications]
+        .sort((a, b) => (Number(b.sitasi) || 0) - (Number(a.sitasi) || 0))
+        .slice(0, 7);
+      document.getElementById('topCitations').innerHTML = top.map(row => `
+        <li>
+          <span></span>
+          <span class="title">${escapeHtml(row.judul)} <small>(${escapeHtml(row.tahun)})</small></span>
+          <span class="count">${number(Number(row.sitasi) || 0)}</span>
+        </li>`).join('');
+    }
+
+    function renderVenues() {
+      const venues = countField('venue').filter(([label]) => label && label !== 'Tidak diketahui').slice(0, 8);
+      const max = Math.max(...venues.map(([, value]) => value), 1);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--purple').trim();
+      document.getElementById('venueBars').innerHTML = venues.map(([label, value]) => `
+        <div class="bar-row">
+          <div class="bar-label"><span class="venue-label" title="${escapeHtml(label)}">${escapeHtml(label)}</span><strong>${value}</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${value/max*100}%;background:${accent}"></div></div>
+        </div>`).join('');
+    }
+
+    function getFilteredPublications() {
+      const needle = document.getElementById('search').value.trim().toLowerCase();
+      const yearFilter = document.getElementById('yearFilter').value;
+      const typeFilter = document.getElementById('typeFilter').value;
+      return [...publications]
+        .filter(row => (!needle || [row.judul, row.venue, row.doi, row.penulis].some(v => String(v || '').toLowerCase().includes(needle)))
+          && (!yearFilter || Number(row.tahun) === Number(yearFilter))
+          && (!typeFilter || row.jenis === typeFilter))
+        .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (b.tahun || 0) - (a.tahun || 0));
+    }
+
+    function renderLatest() {
+      const matches = getFilteredPublications();
+      const filtered = matches.slice(0, 30);
+      document.getElementById('publicationCount').innerHTML = matches.length > 30
+        ? `Menampilkan <strong>30</strong> dari <strong>${number(matches.length)}</strong> hasil`
+        : `<strong>${number(matches.length)}</strong> publikasi ditemukan`;
+      document.getElementById('latestList').innerHTML = filtered.length ? filtered.map(row => `
+        <div class="publication-row">
+          <span class="publication-year">${escapeHtml(row.tahun || '-')}</span>
+          <span>
+            ${row.url ? `<a class="publication-title" href="${escapeHtml(row.url)}" target="_blank" rel="noopener">${escapeHtml(row.judul)}</a>` : `<span class="publication-title">${escapeHtml(row.judul)}</span>`}
+            <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(row.jenis || '-')}</div>
+          </span>
+          <span class="publication-citations"><strong>${number(Number(row.sitasi) || 0)}</strong> sitasi</span>
+        </div>`).join('') : '<div class="empty-state">Tidak ada publikasi yang cocok dengan pencarian.</div>';
+    }
+
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(prefersDark ? 'dark' : 'light');
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    loadData().catch(error => {
+      document.body.insertAdjacentHTML('afterbegin', `<div style="padding:12px;background:#7f1d1d;color:white">${escapeHtml(error.message)}</div>`);
+    });
+  </script>
+</body>
+</html>
