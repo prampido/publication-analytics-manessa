@@ -293,6 +293,8 @@
       font-weight: 750;
     }
     .top-list .title { color: #35423c; line-height: 1.5; }
+    .rank-link { color: inherit; text-decoration: none; }
+    .rank-link:hover { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
     .top-list .title small { color: #87918a; font-size: 10px; white-space: nowrap; }
     .top-list .count { color: var(--green); font-size: 11px; font-weight: 750; white-space: nowrap; }
     .oa-wrap {
@@ -375,6 +377,33 @@
     .publication-title { color: #293b34; font-size: 13px; font-weight: 650; line-height: 1.45; text-decoration: none; }
     .publication-title:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
     .publication-meta { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .pdf-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #28614e;
+      background: #edf4ef;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .2px;
+      vertical-align: 1px;
+    }
+    .pdf-badge.fallback { color: #7d613d; background: #f5f0e7; }
+    .pdf-coverage {
+      display: inline-block;
+      margin: -4px 0 15px;
+      padding: 5px 8px;
+      border: 1px solid #d5e2d9;
+      border-radius: 7px;
+      color: #28614e;
+      background: #edf4ef;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    :root[data-theme="dark"] .pdf-badge { color: #bce2cc; background: #24382e; }
+    :root[data-theme="dark"] .pdf-badge.fallback { color: #e0c49a; background: #403626; }
+    :root[data-theme="dark"] .pdf-coverage { border-color: #3b5748; color: #bce2cc; background: #24382e; }
     .publication-citations { color: var(--green); text-align: right; font-size: 11px; white-space: nowrap; }
     .publication-citations strong { display: block; font-size: 14px; }
     .empty-state { padding: 24px 0; color: var(--muted); font-size: 13px; text-align: center; }
@@ -468,6 +497,7 @@
 
     <section class="panel" style="margin-top:16px">
       <h2>Daftar publikasi</h2>
+      <div class="pdf-coverage" id="pdfCoverage"></div>
       <div class="toolbar">
         <span id="publicationCount" class="result-count"></span>
         <div class="toolbar-actions">
@@ -485,7 +515,7 @@
     </section>
   </main>
 
-  <footer>Visualisasi ini menggunakan data publikasi lokal dan bukan indeks sitasi real-time.</footer>
+  <footer>Tautan membuka PDF langsung jika tersedia; publikasi lainnya diarahkan ke halaman artikel. Metadata dan sitasi mengikuti data lokal.</footer>
 
   <script>
     let publications = [];
@@ -493,9 +523,10 @@
       .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
       .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
     const number = (value) => new Intl.NumberFormat('id-ID').format(value);
+    const publicationLink = (row) => row.pdf_url || row.landing_url || row.url || '';
 
     function exportCSV() {
-      const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'penulis', 'sitasi', 'doi', 'open_access', 'url'];
+      const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'penulis', 'sitasi', 'doi', 'open_access', 'pdf_url', 'landing_url', 'url'];
       const csvEscape = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
       const csv = [
         fields.join(','),
@@ -560,6 +591,9 @@
       const years = publications.map(r => Number(r.tahun)).filter(Boolean);
       const oa = publications.filter(r => r.open_access === true).length;
       const doiCount = publications.filter(r => r.doi).length;
+      const directPdfCount = publications.filter(r => r.pdf_url).length;
+      document.getElementById('pdfCoverage').textContent =
+        `${number(directPdfCount)} PDF langsung · ${number(total - directPdfCount)} halaman publikasi sebagai fallback`;
       const byYear = {};
       years.forEach(year => { byYear[year] = (byYear[year] || 0) + 1; });
       const peak = Object.entries(byYear).sort((a, b) => Number(b[1]) - Number(a[1]) || Number(b[0]) - Number(a[0]))[0];
@@ -711,7 +745,10 @@
       document.getElementById('topCitations').innerHTML = top.map(row => `
         <li>
           <span></span>
-          <span class="title">${escapeHtml(row.judul)} <small>(${escapeHtml(row.tahun)})</small></span>
+          <span class="title">
+            ${publicationLink(row) ? `<a class="rank-link" href="${escapeHtml(publicationLink(row))}" target="_blank" rel="noopener">${escapeHtml(row.judul)}</a>` : escapeHtml(row.judul)}
+            <small>(${escapeHtml(row.tahun)})</small><span class="pdf-badge${row.pdf_url ? '' : ' fallback'}">${row.pdf_url ? 'PDF' : 'ARTIKEL'}</span>
+          </span>
           <span class="count">${number(Number(row.sitasi) || 0)}</span>
         </li>`).join('');
     }
@@ -748,8 +785,8 @@
         <div class="publication-row">
           <span class="publication-year">${escapeHtml(row.tahun || '-')}</span>
           <span>
-            ${row.url ? `<a class="publication-title" href="${escapeHtml(row.url)}" target="_blank" rel="noopener">${escapeHtml(row.judul)}</a>` : `<span class="publication-title">${escapeHtml(row.judul)}</span>`}
-            <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(row.jenis || '-')}</div>
+            ${publicationLink(row) ? `<a class="publication-title" href="${escapeHtml(publicationLink(row))}" target="_blank" rel="noopener">${escapeHtml(row.judul)}</a>` : `<span class="publication-title">${escapeHtml(row.judul)}</span>`}
+            <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(row.jenis || '-')}<span class="pdf-badge${row.pdf_url ? '' : ' fallback'}">${row.pdf_url ? 'PDF LANGSUNG' : 'HALAMAN ARTIKEL'}</span></div>
           </span>
           <span class="publication-citations"><strong>${number(Number(row.sitasi) || 0)}</strong> sitasi</span>
         </div>`).join('') : '<div class="empty-state">Tidak ada publikasi yang cocok dengan pencarian.</div>';
