@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch OpenAlex and GARUDA records
+      - name: Fetch OpenAlex, Semantic Scholar, and GARUDA records
         run: python update_publications.py
 
       - name: Commit updated dataset

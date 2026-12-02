@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the static dashboard data from OpenAlex and GARUDA."""
+"""Refresh the static dashboard data from OpenAlex, Semantic Scholar, and GARUDA."""
 
 import argparse
 import html
@@ -19,6 +19,7 @@ DATA_FILE = ROOT / "publications.json"
 AUTHOR_NAME = "Masita Dwi Mandini Manessa"
 GARUDA_AUTHOR_ID = "2733923"
 OPENALEX_API = "https://api.openalex.org"
+SEMANTIC_SCHOLAR_API = "https://api.semanticscholar.org/graph/v1"
 GARUDA_ROOT = "https://garuda.kemdiktisaintek.go.id"
 USER_AGENT = "PublicationDashboardUpdater/1.0"
 RETRYABLE_STATUSES = {429, 500, 502, 503, 504}
@@ -28,10 +29,14 @@ def normalize(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
 
 
-def request_bytes(url, accept):
+def request_bytes(url, accept, data=None):
+    headers = {"Accept": accept, "User-Agent": USER_AGENT}
+    if data is not None:
+        headers["Content-Type"] = "application/json"
     request = Request(
         url,
-        headers={"Accept": accept, "User-Agent": USER_AGENT},
+        data=data,
+        headers=headers,
     )
     for attempt in range(3):
         try:
@@ -44,8 +49,9 @@ def request_bytes(url, accept):
     raise RuntimeError(f"Unable to fetch {url}")
 
 
-def fetch_json(url):
-    return json.loads(request_bytes(url, "application/json"))
+def fetch_json(url, payload=None):
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    return json.loads(request_bytes(url, "application/json", data=data))
 
 
 def fetch_openalex_records():
@@ -121,6 +127,131 @@ def fetch_openalex_records():
         if cursor:
             time.sleep(0.2)
     return records
+
+
+def semantic_scholar_name_matches(name):
+    target = AUTHOR_NAME.lower().split()
+    candidate = re.findall(r"[a-z]+", str(name or "").lower())
+    if normalize(name) == normalize(AUTHOR_NAME):
+        return True
+    if len(candidate) < 2 or candidate[-1] != target[-1]:
+        return False
+
+    target_index = 0
+    for position, token in enumerate(candidate[:-1]):
+        match = next(
+            (
+                index
+                for index in range(target_index, len(target) - 1)
+                if token == target[index]
+                or (len(token) == 1 and target[index].startswith(token))
+            ),
+            None,
+        )
+        if match is None or (position == 0 and match != 0):
+            return False
+        target_index = match + 1
+    return True
+
+
+def semantic_scholar_record(paper):
+    external_ids = paper.get("externalIds") or {}
+    pdf = paper.get("openAccessPdf") or {}
+    paper_url = paper.get("url") or ""
+    if not paper_url and paper.get("paperId"):
+        paper_url = f"https://www.semanticscholar.org/paper/{paper['paperId']}"
+    publication_types = paper.get("publicationTypes") or []
+    type_mapping = {
+        "JournalArticle": "article",
+        "Conference": "conference-paper",
+        "Book": "book",
+        "Review": "review",
+        "Dataset": "dataset",
+        "Preprint": "preprint",
+    }
+    authors = paper.get("authors") or []
+    return {
+        "judul": paper.get("title") or "",
+        "tahun": paper.get("year"),
+        "tanggal": paper.get("publicationDate") or "",
+        "jenis": next(
+            (type_mapping[kind] for kind in publication_types if kind in type_mapping),
+            "",
+        ),
+        "venue": paper.get("venue") or "",
+        "penulis": "; ".join(author["name"] for author in authors if author.get("name")),
+        "sitasi_semantic_scholar": paper.get("citationCount") or 0,
+        "doi": external_ids.get("DOI") or "",
+        "open_access": True if pdf.get("url") else None,
+        "url": paper_url,
+        "pdf_url": pdf.get("url") or "",
+        "landing_url": paper_url,
+        "semantic_scholar_url": paper_url,
+        "research_locations": [],
+        "sumber": "Semantic Scholar",
+    }
+
+
+def fetch_semantic_scholar_records(existing):
+    params = urlencode({
+        "query": AUTHOR_NAME,
+        "fields": "name,url",
+        "limit": 100,
+    })
+    search = fetch_json(f"{SEMANTIC_SCHOLAR_API}/author/search?{params}")
+    candidates = [
+        author
+        for author in search.get("data", [])
+        if semantic_scholar_name_matches(author.get("name"))
+    ]
+    if not candidates:
+        raise RuntimeError(f"Semantic Scholar author profile not found for {AUTHOR_NAME}")
+
+    fields = ",".join((
+        "name",
+        "papers.title",
+        "papers.year",
+        "papers.publicationDate",
+        "papers.publicationTypes",
+        "papers.venue",
+        "papers.externalIds",
+        "papers.citationCount",
+        "papers.openAccessPdf",
+        "papers.url",
+        "papers.authors",
+    ))
+    params = urlencode({"fields": fields})
+    authors = fetch_json(
+        f"{SEMANTIC_SCHOLAR_API}/author/batch?{params}",
+        {"ids": [author["authorId"] for author in candidates]},
+    )
+    known_keys = {
+        key
+        for record in existing
+        for key in record_keys(record)
+        if key
+    }
+    scored_authors = []
+    for author in authors:
+        papers = author.get("papers") or []
+        score = sum(
+            any(key in known_keys for key in record_keys(semantic_scholar_record(paper)))
+            for paper in papers
+        )
+        scored_authors.append((score, author))
+
+    score, selected_author = max(scored_authors, key=lambda item: item[0])
+    if score == 0:
+        raise RuntimeError(
+            f"Could not verify a Semantic Scholar profile for {AUTHOR_NAME} "
+            "against known publication records"
+        )
+    records = [
+        semantic_scholar_record(paper)
+        for paper in selected_author.get("papers", [])
+        if paper.get("title")
+    ]
+    return records, selected_author.get("authorId"), score
 
 
 class GarudaArticleParser(HTMLParser):
@@ -315,6 +446,11 @@ def merge_records(existing, incoming):
         for field, value in incoming_record.items():
             if field in {"research_locations", "sumber"} or value in (None, ""):
                 continue
+            if (
+                incoming_record.get("sumber") == "Semantic Scholar"
+                and field not in {"sitasi_semantic_scholar", "semantic_scholar_url"}
+            ):
+                continue
             if field == "sitasi" and incoming_record.get("sumber") == "GARUDA" and value == 0:
                 continue
             record[field] = value
@@ -326,7 +462,9 @@ def merge_records(existing, incoming):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Refresh OpenAlex and GARUDA publications.")
+    parser = argparse.ArgumentParser(
+        description="Refresh OpenAlex, Semantic Scholar, and GARUDA publications."
+    )
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -336,6 +474,9 @@ def main():
 
     existing = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     openalex_records = fetch_openalex_records()
+    semantic_scholar_records, semantic_scholar_author_id, matched_records = (
+        fetch_semantic_scholar_records([*existing, *openalex_records])
+    )
     garuda_records = fetch_garuda_records()
     known_keys = {
         key
@@ -348,9 +489,14 @@ def main():
         if not any(key in known_keys for key in keys):
             record["tanggal"] = fetch_garuda_publish_date(record["url"])
         known_keys.update(keys)
-    records, added, updated = merge_records(existing, [*openalex_records, *garuda_records])
+    records, added, updated = merge_records(
+        existing,
+        [*openalex_records, *semantic_scholar_records, *garuda_records],
+    )
     print(
         f"OpenAlex: {len(openalex_records)} records; "
+        f"Semantic Scholar: {len(semantic_scholar_records)} records "
+        f"(author {semantic_scholar_author_id}, {matched_records} matched); "
         f"GARUDA: {len(garuda_records)} records; "
         f"dashboard: {len(existing)} -> {len(records)} (+{added}, {updated} updated)"
     )

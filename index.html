@@ -402,6 +402,8 @@
     :root[data-theme="dark"] .pdf-badge.fallback { color: #e0c49a; background: #403626; }
     .publication-citations { color: var(--green); text-align: right; font-size: 11px; white-space: nowrap; }
     .publication-citations strong { display: block; font-size: 14px; }
+    .publication-citations small { display: block; color: var(--muted); font-size: 9px; }
+    .publication-citations a { color: inherit; }
     .empty-state { padding: 24px 0; color: var(--muted); font-size: 13px; text-align: center; }
     @media (max-width: 1050px) {
       .kpis { grid-template-columns: repeat(3, 1fr); }
@@ -433,6 +435,7 @@
       .publication-row { grid-template-columns: 48px minmax(0, 1fr); gap: 9px; }
       .publication-citations { grid-column: 2; text-align: left; }
       .publication-citations strong { display: inline; margin-right: 4px; }
+      .publication-citations small { margin-top: 3px; }
     }
     @media (max-width: 390px) {
       .kpis { grid-template-columns: 1fr 1fr; }
@@ -497,7 +500,7 @@
 
     <div class="grid">
       <section class="panel">
-        <h2>Produktivitas & dampak sitasi per tahun</h2>
+        <h2>Produktivitas & dampak sitasi OpenAlex per tahun</h2>
         <div class="chart" id="trendChart"></div>
       </section>
       <section class="panel">
@@ -512,7 +515,7 @@
         <div class="oa-wrap" id="oaChart"></div>
       </section>
       <section class="panel">
-        <h2>Karya dengan sitasi tertinggi</h2>
+        <h2>Karya dengan sitasi tertinggi (OpenAlex)</h2>
         <ol class="top-list" id="topCitations"></ol>
       </section>
       <section class="panel">
@@ -590,13 +593,22 @@
     };
 
     function mergeResearchLocations(apiRows, curatedRows) {
-      const locationsByPublication = new Map(
-        curatedRows.map(row => [publicationKey(row), row.research_locations])
+      const curatedByPublication = new Map(
+        curatedRows.map(row => [publicationKey(row), row])
       );
-      const mergedRows = apiRows.map(row => ({
-        ...row,
-        research_locations: locationsByPublication.get(publicationKey(row)) || row.research_locations || []
-      }));
+      const mergedRows = apiRows.map(row => {
+        const curated = curatedByPublication.get(publicationKey(row)) || {};
+        return {
+          ...row,
+          ...(curated.sitasi_semantic_scholar != null
+            ? {
+                sitasi_semantic_scholar: curated.sitasi_semantic_scholar,
+                semantic_scholar_url: curated.semantic_scholar_url || ''
+              }
+            : {}),
+          research_locations: curated.research_locations || row.research_locations || []
+        };
+      });
       const apiKeys = new Set(apiRows.map(publicationKey));
       return [
         ...mergedRows,
@@ -651,7 +663,10 @@
         featured.penulis,
         featured.tahun,
         featured.venue,
-        `${number(Number(featured.sitasi) || 0)} sitasi`,
+        `${number(Number(featured.sitasi) || 0)} sitasi OpenAlex`,
+        featured.sitasi_semantic_scholar != null
+          ? `${number(Number(featured.sitasi_semantic_scholar) || 0)} sitasi Semantic Scholar`
+          : '',
         featured.open_access === true ? 'Open Access' : ''
       ].filter(Boolean).join(' · ');
 
@@ -783,7 +798,7 @@
     }
 
     function exportCSV() {
-      const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'penulis', 'sitasi', 'doi', 'open_access', 'pdf_url', 'landing_url', 'url'];
+      const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'penulis', 'sitasi', 'sitasi_semantic_scholar', 'doi', 'open_access', 'pdf_url', 'landing_url', 'semantic_scholar_url', 'url'];
       const csvEscape = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
       const csv = [
         fields.join(','),
@@ -869,12 +884,16 @@
     function render() {
       const total = publications.length;
       const citations = publications.reduce((sum, r) => sum + (Number(r.sitasi) || 0), 0);
+      const semanticScholarCitations = publications.reduce(
+        (sum, r) => sum + (Number(r.sitasi_semantic_scholar) || 0),
+        0
+      );
       const years = publications.map(r => Number(r.tahun)).filter(Boolean);
       const oa = publications.filter(r => r.open_access === true).length;
       const doiCount = publications.filter(r => r.doi).length;
       document.getElementById('kpis').innerHTML = `
         <div class="panel kpi" data-tone="blue" data-mark="PUB"><div class="label">Total publikasi</div><div class="value">${number(total)}</div><small>${years.length ? `${Math.min(...years)}–${Math.max(...years)}` : 'Rentang tahun tidak tersedia'}</small></div>
-        <div class="panel kpi" data-tone="green" data-mark="CIT"><div class="label">Total sitasi</div><div class="value">${number(citations)}</div><small>Akumulasi sitasi dalam dataset</small></div>
+        <div class="panel kpi" data-tone="green" data-mark="CIT"><div class="label">Total sitasi OpenAlex</div><div class="value">${number(citations)}</div><small>Semantic Scholar: ${number(semanticScholarCitations)}</small></div>
         <div class="panel kpi" data-tone="violet" data-mark="H"><div class="label">H-index perkiraan</div><div class="value">${hIndex(publications)}</div><small>Berdasarkan sitasi OpenAlex</small></div>
         <div class="panel kpi" data-tone="gold" data-mark="OA"><div class="label">Open access</div><div class="value">${number(oa)}</div><small>${total ? (oa / total * 100).toFixed(1) : 0}% dari total publikasi</small></div>
         <div class="panel kpi" data-tone="blue" data-mark="DOI"><div class="label">DOI tersedia</div><div class="value">${number(doiCount)}</div><small>${total ? (doiCount / total * 100).toFixed(1) : 0}% dari total publikasi</small></div>
@@ -1067,7 +1086,16 @@
             ${publicationLink(row) ? `<a class="publication-title" href="${escapeHtml(publicationLink(row))}" target="_blank" rel="noopener">${escapeHtml(row.judul)}</a>` : `<span class="publication-title">${escapeHtml(row.judul)}</span>`}
             <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(row.jenis || '-')}<span class="pdf-badge${row.pdf_url ? '' : ' fallback'}">${row.pdf_url ? 'PDF LANGSUNG' : 'HALAMAN ARTIKEL'}</span></div>
           </span>
-          <span class="publication-citations"><strong>${number(Number(row.sitasi) || 0)}</strong> sitasi</span>
+          <span class="publication-citations">
+            <strong>${number(Number(row.sitasi) || 0)}</strong> OpenAlex
+            ${row.sitasi_semantic_scholar != null
+              ? `<small>${number(Number(row.sitasi_semantic_scholar) || 0)} ${
+                safeExternalUrl(row.semantic_scholar_url)
+                  ? `<a href="${escapeHtml(safeExternalUrl(row.semantic_scholar_url))}" target="_blank" rel="noopener noreferrer">Semantic Scholar</a>`
+                  : 'Semantic Scholar'
+              }</small>`
+              : ''}
+          </span>
         </div>`).join('') : '<div class="empty-state">Tidak ada publikasi yang cocok dengan pencarian.</div>';
     }
 
