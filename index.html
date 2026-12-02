@@ -213,6 +213,30 @@
       letter-spacing: 1.25px;
       text-transform: uppercase;
     }
+    .featured-publication {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      margin: 16px 0;
+      background: radial-gradient(ellipse at 92% 10%, rgba(128, 164, 117, .11), transparent 42%), var(--panel);
+    }
+    .featured-publication[hidden] { display: none; }
+    .featured-label { color: var(--green); font-size: 9px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; }
+    .featured-publication h2 {
+      margin: 6px 0;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: 0;
+      line-height: 1.45;
+      text-transform: none;
+    }
+    .featured-publication h2 a { color: inherit; text-decoration: none; }
+    .featured-publication h2 a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .featured-meta { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .featured-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .featured-actions a { text-decoration: none; white-space: nowrap; }
     .chart { height: 290px; position: relative; }
     svg { width: 100%; height: 100%; display: block; }
     .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 12px; }
@@ -376,6 +400,8 @@
       .hero-globe { top: -120px; right: -285px; width: 500px; opacity: .42; }
       .hero-row { align-items: start; flex-direction: column; }
       main { padding: 0 14px 20px; }
+      .featured-publication { grid-template-columns: 1fr; }
+      .featured-actions { justify-content: flex-start; }
       .kpis { grid-template-columns: repeat(2, 1fr); gap: 9px; }
       .kpi { padding: 14px; }
       .kpi .value { font-size: 25px; }
@@ -479,6 +505,15 @@
       </section>
     </div>
 
+    <section class="panel featured-publication" id="featuredPublication" hidden aria-labelledby="featuredTitle">
+      <div>
+        <span class="featured-label">Publikasi terbaru</span>
+        <h2 id="featuredTitle"></h2>
+        <p class="featured-meta" id="featuredMeta"></p>
+      </div>
+      <div class="featured-actions" id="featuredActions"></div>
+    </section>
+
     <section class="panel repository-search-panel" aria-labelledby="repositorySearchHeading">
       <h2 id="repositorySearchHeading">Cari publikasi ilmiah</h2>
       <form class="repository-search-form" id="repositorySearchForm">
@@ -504,6 +539,11 @@
           <select class="filter-select" id="typeFilter" aria-label="Filter jenis publikasi">
             <option value="">Semua jenis</option>
           </select>
+          <select class="filter-select" id="accessFilter" aria-label="Filter akses publikasi">
+            <option value="">Semua akses</option>
+            <option value="open">Open Access</option>
+            <option value="pdf">PDF langsung</option>
+          </select>
           <button class="action-button" type="button" onclick="exportCSV()">Ekspor CSV</button>
         </div>
       </div>
@@ -518,6 +558,71 @@
       .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
     const number = (value) => new Intl.NumberFormat('id-ID').format(value);
     const publicationLink = (row) => row.pdf_url || row.landing_url || row.url || '';
+
+    function safeExternalUrl(value) {
+      try {
+        const url = new URL(value);
+        return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function appendFeaturedAction(container, label, url) {
+      if (!url) return;
+      const link = document.createElement('a');
+      link.className = 'action-button';
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = label;
+      container.append(link);
+    }
+
+    function renderFeaturedPublication() {
+      const featured = [...publications]
+        .sort((a, b) =>
+          String(b.tanggal || '').localeCompare(String(a.tanggal || '')) ||
+          (Number(b.tahun) || 0) - (Number(a.tahun) || 0)
+        )[0];
+      if (!featured) return;
+
+      const title = document.getElementById('featuredTitle');
+      const titleUrl = safeExternalUrl(featured.pdf_url) ||
+        safeExternalUrl(featured.landing_url) ||
+        safeExternalUrl(featured.url);
+      if (titleUrl) {
+        const link = document.createElement('a');
+        link.href = titleUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = featured.judul || 'Judul tidak tersedia';
+        title.append(link);
+      } else {
+        title.textContent = featured.judul || 'Judul tidak tersedia';
+      }
+
+      document.getElementById('featuredMeta').textContent = [
+        featured.penulis,
+        featured.tahun,
+        featured.venue,
+        `${number(Number(featured.sitasi) || 0)} sitasi`,
+        featured.open_access === true ? 'Open Access' : ''
+      ].filter(Boolean).join(' · ');
+
+      const actions = document.getElementById('featuredActions');
+      const pdfUrl = safeExternalUrl(featured.pdf_url);
+      const articleUrl = safeExternalUrl(featured.landing_url) || safeExternalUrl(featured.url);
+      appendFeaturedAction(actions, pdfUrl ? 'Buka PDF' : 'Halaman artikel', pdfUrl || articleUrl);
+      if (featured.doi) {
+        appendFeaturedAction(
+          actions,
+          'Lihat DOI',
+          `https://doi.org/${String(featured.doi).split('/').map(encodeURIComponent).join('/')}`
+        );
+      }
+      document.getElementById('featuredPublication').hidden = false;
+    }
 
     function exportCSV() {
       const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'penulis', 'sitasi', 'doi', 'open_access', 'pdf_url', 'landing_url', 'url'];
@@ -612,6 +717,7 @@
         <div class="panel kpi" data-tone="gold" data-mark="OA"><div class="label">Open access</div><div class="value">${number(oa)}</div><small>${total ? (oa / total * 100).toFixed(1) : 0}% dari total publikasi</small></div>
         <div class="panel kpi" data-tone="blue" data-mark="DOI"><div class="label">DOI tersedia</div><div class="value">${number(doiCount)}</div><small>${total ? (doiCount / total * 100).toFixed(1) : 0}% dari total publikasi</small></div>
       `;
+      renderFeaturedPublication();
       populateFilters();
       renderTrend();
       renderTypes();
@@ -619,7 +725,7 @@
       renderTopCitations();
       renderVenues();
       const refreshList = () => renderLatest();
-      ['search', 'yearFilter', 'typeFilter'].forEach(id => {
+      ['search', 'yearFilter', 'typeFilter', 'accessFilter'].forEach(id => {
         document.getElementById(id).addEventListener('input', refreshList);
         document.getElementById(id).addEventListener('change', refreshList);
       });
@@ -772,10 +878,13 @@
       const needle = document.getElementById('search').value.trim().toLowerCase();
       const yearFilter = document.getElementById('yearFilter').value;
       const typeFilter = document.getElementById('typeFilter').value;
+      const accessFilter = document.getElementById('accessFilter').value;
       return [...publications]
         .filter(row => (!needle || [row.judul, row.venue, row.doi, row.penulis].some(v => String(v || '').toLowerCase().includes(needle)))
           && (!yearFilter || Number(row.tahun) === Number(yearFilter))
-          && (!typeFilter || row.jenis === typeFilter))
+          && (!typeFilter || row.jenis === typeFilter)
+          && (accessFilter !== 'open' || row.open_access === true)
+          && (accessFilter !== 'pdf' || Boolean(row.pdf_url)))
         .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (b.tahun || 0) - (a.tahun || 0));
     }
 
