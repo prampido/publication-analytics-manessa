@@ -400,6 +400,7 @@
     .publication-citations { color: var(--green); text-align: right; font-size: 11px; white-space: nowrap; }
     .publication-citations strong { display: block; font-size: 14px; }
     .empty-state { padding: 24px 0; color: var(--muted); font-size: 13px; text-align: center; }
+    .publication-load-more { display: block; margin: 14px auto 0; }
     @media (max-width: 1050px) {
       .kpis { grid-template-columns: repeat(3, 1fr); }
       .grid { grid-template-columns: 1.2fr 1fr; }
@@ -560,11 +561,16 @@
         </div>
       </div>
       <div id="latestList"></div>
+      <button class="action-button publication-load-more" id="loadMorePublications" type="button" hidden>
+        Muat 30 lagi
+      </button>
     </section>
   </main>
 
   <script>
     let publications = [];
+    let visiblePublicationLimit = 30;
+    const publicationPageSize = 30;
     const escapeHtml = (value) => String(value ?? '')
       .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
       .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -873,7 +879,10 @@
       renderOA();
       renderTopCitations();
       renderVenues();
-      const refreshList = () => renderLatest();
+      const refreshList = () => {
+        visiblePublicationLimit = publicationPageSize;
+        renderLatest();
+      };
       ['search', 'yearFilter', 'typeFilter', 'accessFilter'].forEach(id => {
         document.getElementById(id).addEventListener('input', refreshList);
         document.getElementById(id).addEventListener('change', refreshList);
@@ -1039,11 +1048,11 @@
 
     function renderLatest() {
       const matches = getFilteredPublications();
-      const filtered = matches.slice(0, 30);
-      document.getElementById('publicationCount').innerHTML = matches.length > 30
-        ? `Menampilkan <strong>30</strong> dari <strong>${number(matches.length)}</strong> hasil`
+      const visible = matches.slice(0, visiblePublicationLimit);
+      document.getElementById('publicationCount').innerHTML = matches.length > visible.length
+        ? `Menampilkan <strong>${number(visible.length)}</strong> dari <strong>${number(matches.length)}</strong> hasil`
         : `<strong>${number(matches.length)}</strong> publikasi ditemukan`;
-      document.getElementById('latestList').innerHTML = filtered.length ? filtered.map(row => `
+      document.getElementById('latestList').innerHTML = visible.length ? visible.map(row => `
         <div class="publication-row">
           <span class="publication-year">${escapeHtml(row.tahun || '-')}</span>
           <span>
@@ -1052,12 +1061,19 @@
           </span>
           <span class="publication-citations"><strong>${number(Number(row.sitasi) || 0)}</strong> sitasi</span>
         </div>`).join('') : '<div class="empty-state">Tidak ada publikasi yang cocok dengan pencarian.</div>';
+      const loadMoreButton = document.getElementById('loadMorePublications');
+      loadMoreButton.hidden = visible.length >= matches.length;
+      loadMoreButton.textContent = `Muat ${number(Math.min(publicationPageSize, matches.length - visible.length))} lagi`;
     }
 
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     setTheme(prefersDark ? 'dark' : 'light');
     document.getElementById('themeToggle').addEventListener('click', toggleTheme);
     document.getElementById('repositorySearchForm').addEventListener('submit', searchRepository);
+    document.getElementById('loadMorePublications').addEventListener('click', () => {
+      visiblePublicationLimit += publicationPageSize;
+      renderLatest();
+    });
     loadData().catch(error => {
       document.body.insertAdjacentHTML('afterbegin', `<div style="padding:12px;background:#7f1d1d;color:white">${escapeHtml(error.message)}</div>`);
     });
