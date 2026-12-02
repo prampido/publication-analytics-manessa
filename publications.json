@@ -27,17 +27,7 @@
     "url": "https://openalex.org/W7164347402",
     "pdf_url": "https://www.frontiersin.org/journals/remote-sensing/articles/10.3389/frsen.2026.1788857/pdf",
     "landing_url": "https://doi.org/10.3389/frsen.2026.1788857",
-    "research_locations": [
-      {
-        "name": "Sembawa Rubber Research Institute, South Sumatra",
-        "latitude": -2.983333,
-        "longitude": 104.533333,
-        "source_coordinates": "2°59′S, 104°32′E",
-        "source_url": "https://www.frontiersin.org/journals/remote-sensing/articles/10.3389/frsen.2026.1788857/full",
-        "source_label": "Frontiers article — study-area coordinates",
-        "coordinate_basis": "source-reported"
-      }
-    ]
+    "research_locations": []
   },
   {
     "judul": "Supplementary material: Thermal and dynamic fronts as indicators of potential fishing zones in WPP-NRI 714 (Banda Sea), 2020–2025",
@@ -82,17 +72,7 @@
     "url": "https://openalex.org/W7130385672",
     "pdf_url": "",
     "landing_url": "https://doi.org/10.1088/1755-1315/1586/1/012032",
-    "research_locations": [
-      {
-        "name": "Telaga Kumpe, Banyumas",
-        "latitude": -7.350394,
-        "longitude": 109.146125,
-        "source_coordinates": "7°21′1.42″S, 109°8′46.05″E",
-        "source_url": "https://iopscience.iop.org/article/10.1088/1755-1315/1586/1/012032",
-        "source_label": "IOP article — study-area coordinates",
-        "coordinate_basis": "source-reported"
-      }
-    ]
+    "research_locations": []
   },
   {
     "judul": "Spatiotemporal Correlation of Fishing Intensity with Vessel Tracking and Earth Observation Approach to Potential Fishing Zone in FMA-711",
