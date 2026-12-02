@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""Refresh the static dashboard data from OpenAlex and GARUDA."""
+
+import argparse
+import html
+import json
+import re
+import time
+from datetime import datetime
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import urlencode, urljoin
+from urllib.request import Request, urlopen
+
+
+ROOT = Path(__file__).resolve().parent
+DATA_FILE = ROOT / "publications.json"
+AUTHOR_NAME = "Masita Dwi Mandini Manessa"
+GARUDA_AUTHOR_ID = "2733923"
+OPENALEX_API = "https://api.openalex.org"
+GARUDA_ROOT = "https://garuda.kemdiktisaintek.go.id"
+USER_AGENT = "PublicationDashboardUpdater/1.0"
+RETRYABLE_STATUSES = {429, 500, 502, 503, 504}
+
+
+def normalize(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
+
+
+def request_bytes(url, accept):
+    request = Request(
+        url,
+        headers={"Accept": accept, "User-Agent": USER_AGENT},
+    )
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=45) as response:
+                return response.read()
+        except HTTPError as error:
+            if error.code not in RETRYABLE_STATUSES or attempt == 2:
+                raise
+            time.sleep(2**attempt)
+    raise RuntimeError(f"Unable to fetch {url}")
+
+
+def fetch_json(url):
+    return json.loads(request_bytes(url, "application/json"))
+
+
+def fetch_openalex_records():
+    author_query = urlencode({"search": AUTHOR_NAME, "per-page": 50})
+    authors = fetch_json(f"{OPENALEX_API}/authors?{author_query}")["results"]
+    target_name = normalize(AUTHOR_NAME)
+    author_ids = sorted({
+        author["id"].rsplit("/", 1)[-1]
+        for author in authors
+        if normalize(author.get("display_name")) == target_name
+    })
+    if not author_ids:
+        raise RuntimeError(f"OpenAlex author profile not found for {AUTHOR_NAME}")
+
+    records = []
+    cursor = "*"
+    while cursor:
+        params = urlencode({
+            "filter": "author.id:" + "|".join(author_ids),
+            "per-page": 200,
+            "cursor": cursor,
+        })
+        page = fetch_json(f"{OPENALEX_API}/works?{params}")
+        for work in page.get("results", []):
+            if work.get("type") == "dissertation":
+                continue
+            primary_source = (work.get("primary_location") or {}).get("source") or {}
+            locations = [
+                work.get("best_oa_location"),
+                work.get("primary_location"),
+                *(work.get("locations") or []),
+            ]
+            pdf_url = next(
+                (
+                    location.get("pdf_url")
+                    for location in locations
+                    if location and location.get("pdf_url")
+                ),
+                "",
+            )
+            landing_url = next(
+                (
+                    location.get("landing_page_url")
+                    for location in locations
+                    if location and location.get("landing_page_url")
+                ),
+                "",
+            )
+            records.append({
+                "judul": work.get("title") or work.get("display_name") or "",
+                "tahun": work.get("publication_year"),
+                "tanggal": work.get("publication_date") or "",
+                "jenis": work.get("type") or "",
+                "venue": primary_source.get("display_name") or "",
+                "penulis": "; ".join(
+                    authorship["author"]["display_name"]
+                    for authorship in work.get("authorships", [])
+                    if authorship.get("author", {}).get("display_name")
+                ),
+                "sitasi": work.get("cited_by_count") or 0,
+                "doi": (work.get("doi") or "").removeprefix("https://doi.org/"),
+                "open_access": (work.get("open_access") or {}).get("is_oa"),
+                "url": work.get("id") or "",
+                "pdf_url": pdf_url,
+                "landing_url": landing_url,
+                "research_locations": [],
+                "sumber": "OpenAlex",
+            })
+        next_cursor = (page.get("meta") or {}).get("next_cursor")
+        if next_cursor == cursor:
+            raise RuntimeError("OpenAlex returned a repeated pagination cursor")
+        cursor = next_cursor
+        if cursor:
+            time.sleep(0.2)
+    return records
+
+
+class GarudaArticleParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.articles = []
+        self.current = None
+        self.div_depth = 0
+        self.abstract_depth = None
+        self.anchor = None
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        classes = set(attributes.get("class", "").split())
+        if self.current is None:
+            if tag == "div" and "article-item" in classes:
+                self.current = {
+                    "parts": [],
+                    "authors": [],
+                    "title": "",
+                    "doi": "",
+                    "document_url": "",
+                    "pdf_url": "",
+                    "landing_url": "",
+                }
+                self.div_depth = 1
+            return
+
+        if tag == "div":
+            self.div_depth += 1
+            if "article-abstract" in classes:
+                self.abstract_depth = self.div_depth
+        elif tag == "a":
+            self.anchor = {
+                "href": attributes.get("href", ""),
+                "classes": classes,
+                "parts": [],
+            }
+
+    def handle_data(self, data):
+        if self.current is None:
+            return
+        if self.abstract_depth is None:
+            self.current["parts"].append(data)
+        if self.anchor is not None:
+            self.anchor["parts"].append(data)
+
+    def handle_endtag(self, tag):
+        if self.current is None:
+            return
+        if tag == "a" and self.anchor is not None:
+            self.finish_anchor()
+        if tag == "div":
+            if self.abstract_depth == self.div_depth:
+                self.abstract_depth = None
+            self.div_depth -= 1
+            if self.div_depth == 0:
+                self.finish_article()
+
+    def finish_anchor(self):
+        anchor = self.anchor
+        self.anchor = None
+        text = " ".join(" ".join(anchor["parts"]).split())
+        href = urljoin(GARUDA_ROOT, anchor["href"])
+        if "title-article" in anchor["classes"]:
+            self.current["title"] = text
+            self.current["document_url"] = href
+        elif "author-article" in anchor["classes"]:
+            self.current["authors"].append(text)
+        elif "doi.org/" in href.lower():
+            self.current["doi"] = re.sub(
+                r"^https?://doi\.org/",
+                "",
+                href,
+                flags=re.IGNORECASE,
+            ).split("?", 1)[0].rstrip("/")
+        elif text.lower() == "download original":
+            self.current["pdf_url"] = href
+        elif text.lower() == "original source":
+            self.current["landing_url"] = href
+
+    def finish_article(self):
+        article = self.current
+        article["text"] = " ".join(" ".join(article.pop("parts")).split())
+        self.articles.append(article)
+        self.current = None
+        self.abstract_depth = None
+        self.anchor = None
+
+
+def garuda_record(article):
+    issue = re.search(
+        r"\bVol(?:ume)?\.?\s*[^()]{0,100}\(((?:19|20)\d{2})\)",
+        article["text"],
+        flags=re.IGNORECASE,
+    )
+    year = int(issue.group(1)) if issue else None
+    venue = ""
+    if issue:
+        last_author = article["authors"][-1]
+        before_issue = article["text"][:issue.start()]
+        venue = before_issue.rsplit(last_author, 1)[-1].strip(" ;:|")
+    doi = article["doi"].strip().rstrip(".,;")
+    return {
+        "judul": article["title"],
+        "tahun": year,
+        "tanggal": "",
+        "jenis": "article",
+        "venue": venue,
+        "penulis": "; ".join(article["authors"]),
+        "sitasi": 0,
+        "doi": doi,
+        "open_access": True if article["pdf_url"] else None,
+        "url": article["document_url"],
+        "pdf_url": article["pdf_url"],
+        "landing_url": article["landing_url"] or article["document_url"],
+        "research_locations": [],
+        "sumber": "GARUDA",
+    }
+
+
+def fetch_garuda_records():
+    records = []
+    for page_number in range(1, 101):
+        query = urlencode({"page": page_number})
+        url = f"{GARUDA_ROOT}/author/view/{GARUDA_AUTHOR_ID}?{query}"
+        parser = GarudaArticleParser()
+        parser.feed(request_bytes(url, "text/html").decode("utf-8", errors="replace"))
+        if not parser.articles:
+            if page_number == 1:
+                raise RuntimeError("GARUDA returned no records for the author profile")
+            return records
+        for article in parser.articles:
+            if (
+                article["title"]
+                and any(normalize(name) == normalize(AUTHOR_NAME) for name in article["authors"])
+            ):
+                records.append(garuda_record(article))
+        time.sleep(0.1)
+    raise RuntimeError("GARUDA pagination exceeded 100 pages")
+
+
+def fetch_garuda_publish_date(record_url):
+    page = request_bytes(record_url, "text/html").decode("utf-8", errors="replace")
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", page)).split())
+    match = re.search(
+        r"Publish\s*Date\s*(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if not match:
+        raise RuntimeError(f"GARUDA publication date not found at {record_url}")
+    for date_format in ("%d %b %Y", "%d %B %Y"):
+        try:
+            return datetime.strptime(match.group(1), date_format).date().isoformat()
+        except ValueError:
+            continue
+    raise RuntimeError(f"Unsupported GARUDA publication date at {record_url}")
+
+
+def record_keys(record):
+    doi = (record.get("doi") or "").lower().removeprefix("https://doi.org/").strip()
+    title = normalize(record.get("judul"))
+    return (f"doi:{doi}" if doi else "", f"title:{title}" if title else "")
+
+
+def merge_records(existing, incoming):
+    records = [dict(record) for record in existing]
+    by_key = {}
+
+    def index_record(index, record):
+        for key in record_keys(record):
+            if key:
+                by_key[key] = index
+
+    for index, record in enumerate(records):
+        index_record(index, record)
+
+    added = 0
+    for incoming_record in incoming:
+        keys = record_keys(incoming_record)
+        index = next((by_key[key] for key in keys if key and key in by_key), None)
+        if index is None:
+            record = dict(incoming_record)
+            record.setdefault("research_locations", [])
+            records.append(record)
+            index_record(len(records) - 1, record)
+            added += 1
+            continue
+
+        record = records[index]
+        for field, value in incoming_record.items():
+            if field in {"research_locations", "sumber"} or value in (None, ""):
+                continue
+            if field == "sitasi" and incoming_record.get("sumber") == "GARUDA" and value == 0:
+                continue
+            record[field] = value
+        record.setdefault("research_locations", [])
+        index_record(index, record)
+
+    updated = sum(records[index] != record for index, record in enumerate(existing))
+    return records, added, updated
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Refresh OpenAlex and GARUDA publications.")
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Fetch and compare data without writing publications.json.",
+    )
+    args = parser.parse_args()
+
+    existing = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    openalex_records = fetch_openalex_records()
+    garuda_records = fetch_garuda_records()
+    known_keys = {
+        key
+        for record in [*existing, *openalex_records]
+        for key in record_keys(record)
+        if key
+    }
+    for record in garuda_records:
+        keys = [key for key in record_keys(record) if key]
+        if not any(key in known_keys for key in keys):
+            record["tanggal"] = fetch_garuda_publish_date(record["url"])
+        known_keys.update(keys)
+    records, added, updated = merge_records(existing, [*openalex_records, *garuda_records])
+    print(
+        f"OpenAlex: {len(openalex_records)} records; "
+        f"GARUDA: {len(garuda_records)} records; "
+        f"dashboard: {len(existing)} -> {len(records)} (+{added}, {updated} updated)"
+    )
+    if args.dry_run:
+        return
+    DATA_FILE.write_text(
+        json.dumps(records, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    main()

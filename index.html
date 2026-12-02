@@ -579,10 +579,15 @@
       const locationsByPublication = new Map(
         curatedRows.map(row => [publicationKey(row), row.research_locations])
       );
-      return apiRows.map(row => ({
+      const mergedRows = apiRows.map(row => ({
         ...row,
         research_locations: locationsByPublication.get(publicationKey(row)) || row.research_locations || []
       }));
+      const apiKeys = new Set(apiRows.map(publicationKey));
+      return [
+        ...mergedRows,
+        ...curatedRows.filter(row => !apiKeys.has(publicationKey(row)))
+      ];
     }
 
     function safeExternalUrl(value) {
