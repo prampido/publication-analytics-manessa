@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="publication-api-base" content="https://publication-analytics-manessa-api-prampido.onrender.com">
   <title>Publication Analytics — Masita Dwi Mandini Manessa</title>
   <script src="assets/chart.umd.min.js"></script>
   <style>
@@ -364,6 +365,48 @@
       cursor: pointer;
     }
     .action-button:hover { background: #e0ede4; }
+    .research-panel { margin-top: 16px; }
+    .research-search-form { display: grid; gap: 7px; }
+    .research-search-form label { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .research-search-controls { display: flex; gap: 9px; }
+    .research-search-controls input { flex: 1; width: auto; min-width: 0; }
+    .research-search-status { min-height: 18px; margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+    .research-result { padding: 13px 0; border-top: 1px solid var(--border); }
+    .research-result h3 { margin: 0; font-size: 13px; line-height: 1.45; }
+    .research-result h3 a { color: var(--green); text-decoration: none; }
+    .research-result h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .research-result-meta { margin: 5px 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .research-result-takeaway { margin: 6px 0 0; font-size: 12px; line-height: 1.55; }
+    .research-result-doi { display: inline-block; margin-top: 6px; color: var(--cyan); font-size: 10px; }
+    .scispace-form { display: grid; gap: 7px; }
+    .scispace-form label, .scispace-thread-tools label { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .scispace-form textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 13px;
+      border: 1px solid #dedfd9;
+      border-radius: 9px;
+      background: #fbfbf9;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      resize: vertical;
+    }
+    .scispace-thread-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 8px; margin-top: 12px; }
+    .scispace-thread-id { display: grid; gap: 7px; min-width: 0; }
+    .scispace-output {
+      max-height: 320px;
+      margin: 8px 0 0;
+      padding: 12px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 11px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
     .chart canvas { max-height: 290px; }
     .publication-row {
       display: grid;
@@ -432,6 +475,8 @@
       .toolbar-actions { width: 100%; flex-wrap: wrap; }
       .toolbar-actions input { min-width: 100%; flex: 1 1 100%; }
       .filter-select { flex: 1; }
+      .research-search-controls { flex-direction: column; }
+      .scispace-thread-tools { grid-template-columns: 1fr; }
       .publication-row { grid-template-columns: 48px minmax(0, 1fr); gap: 9px; }
       .publication-citations { grid-column: 2; text-align: left; }
       .publication-citations strong { display: inline; margin-right: 4px; }
@@ -495,6 +540,45 @@
       </section>
     </div>
 
+    <section class="panel research-panel" aria-labelledby="researchSearchHeading">
+      <h2 id="researchSearchHeading">Pencarian riset berbasis bukti</h2>
+      <p class="publication-meta">Cari artikel berdasarkan pertanyaan atau topik melalui Consensus. API key disimpan di backend dan tidak dikirim ke browser.</p>
+      <p class="research-search-status" id="consensusKeyStatus" role="status" aria-live="polite"></p>
+      <form class="research-search-form" id="researchSearchForm">
+        <label for="researchQuery">Topik atau pertanyaan riset</label>
+        <div class="research-search-controls">
+          <input id="researchQuery" type="search" minlength="3" maxlength="500" placeholder="Contoh: dampak perubahan tutupan lahan terhadap gambut" required>
+          <button class="action-button" id="researchSearchButton" type="submit">Cari di Consensus</button>
+        </div>
+      </form>
+      <p class="research-search-status" id="researchSearchStatus" role="status" aria-live="polite"></p>
+      <div id="researchSearchResults"></div>
+    </section>
+
+    <section class="panel research-panel" aria-labelledby="scispaceHeading">
+      <h2 id="scispaceHeading">Ekstraksi PDF via SciSpace</h2>
+      <p class="publication-meta">Gunakan attachment ID yang sudah tersedia di SciSpace. Upload PDF langsung belum diaktifkan karena format request upload belum terverifikasi.</p>
+      <form class="scispace-form" id="scispaceTaskForm">
+        <label for="scispaceAttachmentId">SciSpace attachment ID</label>
+        <input id="scispaceAttachmentId" type="text" maxlength="500" required>
+        <label for="scispacePrompt">Instruksi analisis</label>
+        <textarea id="scispacePrompt" maxlength="2000" required>Extract methods, datasets, results, and limitations from this PDF.</textarea>
+        <button class="action-button" id="scispaceTaskButton" type="submit">Mulai analisis PDF</button>
+      </form>
+      <p class="research-search-status" id="scispaceTaskStatus" role="status" aria-live="polite"></p>
+      <pre class="scispace-output" id="scispaceTaskOutput" hidden></pre>
+      <div class="scispace-thread-tools">
+        <div class="scispace-thread-id">
+          <label for="scispaceThreadId">Thread ID</label>
+          <input id="scispaceThreadId" type="text" maxlength="500">
+        </div>
+        <button class="action-button" id="scispaceThreadButton" type="button">Ambil hasil thread</button>
+        <button class="action-button" id="scispaceTableButton" type="button">Ambil tabel</button>
+      </div>
+      <p class="research-search-status" id="scispaceThreadStatus" role="status" aria-live="polite"></p>
+      <pre class="scispace-output" id="scispaceThreadOutput" hidden></pre>
+    </section>
+
     <section class="panel" style="margin-top:16px">
       <h2>Daftar publikasi</h2>
       <div class="pdf-coverage" id="pdfCoverage"></div>
@@ -538,6 +622,195 @@
       link.download = 'publikasi_manessa_filtered.csv';
       link.click();
       URL.revokeObjectURL(url);
+    }
+
+    function safeHttpUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function appendResearchResult(container, paper) {
+      const article = document.createElement('article');
+      article.className = 'research-result';
+
+      const heading = document.createElement('h3');
+      const title = String(paper.title || 'Judul tidak tersedia');
+      const linkUrl = safeHttpUrl(paper.url) ||
+        (paper.doi ? safeHttpUrl(`https://doi.org/${paper.doi}`) : '');
+      if (linkUrl) {
+        const link = document.createElement('a');
+        link.href = linkUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = title;
+        heading.append(link);
+      } else {
+        heading.textContent = title;
+      }
+      article.append(heading);
+
+      const authors = Array.isArray(paper.authors) ? paper.authors.join('; ') : paper.authors;
+      const metadata = [
+        paper.publish_year,
+        paper.journal_name,
+        authors,
+        paper.citation_count == null ? '' : `${number(Number(paper.citation_count) || 0)} sitasi`,
+        paper.study_type
+      ].filter(Boolean);
+      if (metadata.length) {
+        const meta = document.createElement('p');
+        meta.className = 'research-result-meta';
+        meta.textContent = metadata.join(' · ');
+        article.append(meta);
+      }
+
+      if (paper.takeaway) {
+        const takeaway = document.createElement('p');
+        takeaway.className = 'research-result-takeaway';
+        takeaway.textContent = paper.takeaway;
+        article.append(takeaway);
+      }
+
+      if (paper.doi) {
+        const doi = document.createElement('a');
+        doi.className = 'research-result-doi';
+        doi.href = `https://doi.org/${encodeURIComponent(String(paper.doi))}`;
+        doi.target = '_blank';
+        doi.rel = 'noopener noreferrer';
+        doi.textContent = `DOI: ${String(paper.doi)}`;
+        article.append(doi);
+      }
+
+      container.append(article);
+    }
+
+    async function searchConsensus(event) {
+      event.preventDefault();
+      const query = document.getElementById('researchQuery').value.trim();
+      const apiBase = getPublicationApiBase();
+      const status = document.getElementById('researchSearchStatus');
+      const resultsHost = document.getElementById('researchSearchResults');
+      const button = document.getElementById('researchSearchButton');
+      resultsHost.replaceChildren();
+      status.textContent = 'Mencari artikel...';
+      button.disabled = true;
+
+      try {
+        const response = await fetch(`${apiBase}/api/consensus-search`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || `Pencarian gagal (HTTP ${response.status}).`);
+        if (!Array.isArray(data.results)) throw new Error('Respons Consensus tidak berisi daftar hasil.');
+
+        data.results.forEach(paper => appendResearchResult(resultsHost, paper));
+        status.textContent = data.results.length
+          ? `${number(data.results.length)} artikel ditemukan.`
+          : 'Tidak ada artikel yang cocok dengan topik ini.';
+      } catch (error) {
+        status.textContent = `Pencarian gagal: ${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function loadConsensusKeyStatus() {
+      const status = document.getElementById('consensusKeyStatus');
+      try {
+        const response = await fetch(`${getPublicationApiBase()}/api/config/status`);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+        status.textContent = data.consensus_configured
+          ? 'Consensus API key sudah tersedia di backend.'
+          : 'Consensus API key belum dikonfigurasi.';
+      } catch (error) {
+        status.textContent = `Status key tidak tersedia: ${error.message}`;
+      }
+    }
+
+    function getPublicationApiBase() {
+      const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      if (isLocal) return '';
+      return document.querySelector('meta[name="publication-api-base"]').content.replace(/\/+$/, '');
+    }
+
+    async function requestSciSpace(path, method, payload) {
+      const options = { method, headers: { 'Accept': 'application/json' } };
+      if (payload !== undefined) {
+        options.headers['Content-Type'] = 'application/json';
+        options.body = JSON.stringify(payload);
+      }
+      const response = await fetch(path, options);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `SciSpace request failed (HTTP ${response.status}).`);
+      return data;
+    }
+
+    function showSciSpaceResponse(output, data) {
+      output.hidden = false;
+      output.textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function createSciSpaceThread(event) {
+      event.preventDefault();
+      const status = document.getElementById('scispaceTaskStatus');
+      const output = document.getElementById('scispaceTaskOutput');
+      const button = document.getElementById('scispaceTaskButton');
+      const attachmentId = document.getElementById('scispaceAttachmentId').value.trim();
+      const prompt = document.getElementById('scispacePrompt').value.trim();
+      status.textContent = 'Mengirim tugas ke SciSpace...';
+      output.hidden = true;
+      button.disabled = true;
+
+      try {
+        const data = await requestSciSpace('/api/scispace/threads', 'POST', {
+          input: {
+            messages: [{ role: 'user', content: prompt }],
+            attachments: [attachmentId]
+          },
+          stream: false
+        });
+        showSciSpaceResponse(output, data);
+        status.textContent = 'Respons diterima. Salin thread ID dari respons untuk mengambil hasil atau tabel.';
+      } catch (error) {
+        status.textContent = `Analisis gagal: ${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function getSciSpaceThread(table = false) {
+      const status = document.getElementById('scispaceThreadStatus');
+      const output = document.getElementById('scispaceThreadOutput');
+      const threadId = document.getElementById('scispaceThreadId').value.trim();
+      const button = document.getElementById(table ? 'scispaceTableButton' : 'scispaceThreadButton');
+      if (!threadId) {
+        status.textContent = 'Masukkan thread ID terlebih dahulu.';
+        return;
+      }
+
+      status.textContent = table ? 'Mengambil tabel...' : 'Mengambil hasil thread...';
+      output.hidden = true;
+      button.disabled = true;
+      try {
+        const suffix = table ? '/table' : '';
+        const data = await requestSciSpace(
+          `/api/scispace/threads/${encodeURIComponent(threadId)}${suffix}`,
+          'GET'
+        );
+        showSciSpaceResponse(output, data);
+        status.textContent = table ? 'Respons tabel diterima.' : 'Respons thread diterima.';
+      } catch (error) {
+        status.textContent = `Permintaan gagal: ${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
     }
 
     function setTheme(theme) {
@@ -795,6 +1068,11 @@
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     setTheme(prefersDark ? 'dark' : 'light');
     document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    document.getElementById('researchSearchForm').addEventListener('submit', searchConsensus);
+    document.getElementById('scispaceTaskForm').addEventListener('submit', createSciSpaceThread);
+    document.getElementById('scispaceThreadButton').addEventListener('click', () => getSciSpaceThread());
+    document.getElementById('scispaceTableButton').addEventListener('click', () => getSciSpaceThread(true));
+    loadConsensusKeyStatus();
     loadData().catch(error => {
       document.body.insertAdjacentHTML('afterbegin', `<div style="padding:12px;background:#7f1d1d;color:white">${escapeHtml(error.message)}</div>`);
     });
