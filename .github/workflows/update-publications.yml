@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: publication-data
@@ -44,3 +45,46 @@ jobs:
           git add publications.json
           git commit -m "Update publication dataset"
           git push
+
+  report:
+    if: always()
+    needs: update
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update a failure alert
+        if: needs.update.result == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          issue_number=$(gh issue list --state open --search '"Automated publication refresh failed" in:title' --json number --jq '.[0].number // empty')
+          body="The scheduled publication refresh failed.
+
+          Run: ${RUN_URL}
+          Commit: ${COMMIT_SHA}
+
+          This issue will close automatically after a successful refresh."
+          if [ -z "$issue_number" ]; then
+            gh issue create \
+              --title "Automated publication refresh failed" \
+              --assignee prampido \
+              --body "$body"
+          else
+            gh issue comment "$issue_number" --body "$body"
+          fi
+
+      - name: Close the failure alert after recovery
+        if: needs.update.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          issue_number=$(gh issue list --state open --search '"Automated publication refresh failed" in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$issue_number" ]; then
+            gh issue close "$issue_number" \
+              --reason completed \
+              --comment "The publication refresh succeeded: ${RUN_URL}"
+          fi
