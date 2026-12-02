@@ -599,6 +599,14 @@
           <select class="filter-select" id="yearFilter" aria-label="Filter tahun">
             <option value="">Semua tahun</option>
           </select>
+          <select class="filter-select" id="sjrFilter" aria-label="Filter kuartil SJR">
+            <option value="">Semua kuartil</option>
+            <option value="Q1">Q1</option>
+            <option value="Q2">Q2</option>
+            <option value="Q3">Q3</option>
+            <option value="Q4">Q4</option>
+            <option value="unavailable">Tidak tersedia</option>
+          </select>
           <select class="filter-select" id="typeFilter" aria-label="Filter jenis publikasi">
             <option value="">Semua jenis</option>
           </select>
@@ -973,7 +981,7 @@
       renderTopCitations();
       renderVenues();
       const refreshList = () => renderLatest();
-      ['search', 'yearFilter', 'accessFilter'].forEach(id => {
+      ['search', 'yearFilter', 'sjrFilter', 'accessFilter'].forEach(id => {
         document.getElementById(id).addEventListener('input', refreshList);
         document.getElementById(id).addEventListener('change', refreshList);
       });
@@ -988,6 +996,7 @@
         if (!button) return;
         document.getElementById('search').value = '';
         document.getElementById('yearFilter').value = '';
+        document.getElementById('sjrFilter').value = '';
         document.getElementById('accessFilter').value = '';
         typeFilter.value = button.dataset.publicationType;
         typeFilter.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1156,11 +1165,15 @@
     function getFilteredPublications() {
       const needle = document.getElementById('search').value.trim().toLowerCase();
       const yearFilter = document.getElementById('yearFilter').value;
+      const sjrFilter = document.getElementById('sjrFilter').value;
       const typeFilter = document.getElementById('typeFilter').value;
       const accessFilter = document.getElementById('accessFilter').value;
       return [...publications]
         .filter(row => (!needle || [row.judul, row.venue, row.doi, row.penulis].some(v => String(v || '').toLowerCase().includes(needle)))
           && (!yearFilter || Number(row.tahun) === Number(yearFilter))
+          && (!sjrFilter || (sjrFilter === 'unavailable'
+            ? !row.sjr_quartile || row.sjr_quartile === 'Tidak tersedia'
+            : String(row.sjr_quartile || '').split(/\s*\/\s*/).includes(sjrFilter)))
           && (!typeFilter || (row.jenis || 'Tidak diketahui') === typeFilter)
           && (accessFilter !== 'open' || row.open_access === true)
           && (accessFilter !== 'pdf' || Boolean(row.pdf_url)))
