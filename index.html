@@ -344,15 +344,26 @@
     .oa-center small { margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 600; }
     .toolbar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
       gap: 12px;
     }
-    .result-summary { display: flex; align-items: center; gap: 10px; }
+    .result-summary { display: flex; flex: 0 1 auto; align-items: center; gap: 10px; min-width: 0; }
     .result-limit-label { color: var(--muted); font-size: 11px; white-space: nowrap; }
     .result-limit { min-width: 82px; padding: 8px 28px 8px 10px; }
-    .toolbar-actions { display: flex; gap: 8px; }
+    .toolbar-actions {
+      display: flex;
+      flex: 1 1 660px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+    }
+    .toolbar-actions input { width: auto; min-width: min(220px, 100%); flex: 1 1 220px; }
+    .toolbar-actions .filter-select { min-width: min(125px, 100%); flex: 1 1 125px; }
+    .toolbar-actions .action-button { min-height: 40px; flex: 0 0 auto; }
     input {
       width: 300px;
       max-width: 100%;
@@ -388,12 +399,13 @@
     .chart canvas { max-height: 290px; }
     .publication-row {
       display: grid;
-      grid-template-columns: 65px minmax(0, 1fr) 118px 92px;
+      grid-template-columns: 65px minmax(0, 1fr) 92px;
       gap: 14px;
       align-items: start;
       padding: 15px 4px;
       border-top: 1px solid #eff0ec;
     }
+    .publication-row.has-sjr { grid-template-columns: 65px minmax(0, 1fr) 118px 92px; }
     .publication-year { padding-top: 2px; color: var(--green); font-size: 12px; font-weight: 750; }
     .publication-title { color: #293b34; font-size: 13px; font-weight: 650; line-height: 1.45; text-decoration: none; }
     .publication-title:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
@@ -464,6 +476,7 @@
       .filter-select { flex: 1; }
       .repository-search-controls { grid-template-columns: 1fr; }
       .publication-row { grid-template-columns: 48px minmax(0, 1fr); gap: 9px; }
+      .publication-row.has-sjr { grid-template-columns: 48px minmax(0, 1fr); }
       .publication-sjr { grid-column: 2; justify-self: start; }
       .publication-citations { grid-column: 2; text-align: left; }
       .publication-citations strong { display: inline; margin-right: 4px; }
@@ -1188,17 +1201,22 @@
       document.getElementById('publicationCount').innerHTML = matches.length > visible.length
         ? `Menampilkan <strong>${number(visible.length)}</strong> dari <strong>${number(matches.length)}</strong> hasil`
         : `<strong>${number(matches.length)}</strong> publikasi ditemukan`;
-      document.getElementById('latestList').innerHTML = visible.length ? visible.map(row => `
-        <div class="publication-row">
+      document.getElementById('latestList').innerHTML = visible.length ? visible.map(row => {
+        const sjrQuartile = String(row.sjr_quartile || '').trim();
+        const hasSjrQuartile = sjrQuartile && sjrQuartile !== 'Tidak tersedia';
+        return `
+        <div class="publication-row${hasSjrQuartile ? ' has-sjr' : ''}">
           <span class="publication-year">${escapeHtml(row.tahun || '-')}</span>
           <span>
             ${publicationLink(row) ? `<a class="publication-title" href="${escapeHtml(publicationLink(row))}" target="_blank" rel="noopener">${escapeHtml(row.judul)}</a>` : `<span class="publication-title">${escapeHtml(row.judul)}</span>`}
             <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(publicationTypeLabel(row.jenis))}<span class="pdf-badge${row.pdf_url ? '' : ' fallback'}">${row.pdf_url ? 'PDF' : 'HALAMAN ARTIKEL'}</span></div>
           </span>
-          <span class="publication-sjr${row.sjr_quartile && row.sjr_quartile !== 'Tidak tersedia' ? ' available' : ''}" title="${escapeHtml(row.sjr_status || 'Kuartil Scopus/SJR')}">
-            <span>Indeks SJR · ${escapeHtml(row.sjr_year || row.tahun || '-')}</span>
-            <strong>${escapeHtml(row.sjr_quartile || 'Tidak tersedia')}</strong>
-          </span>
+          ${hasSjrQuartile
+            ? `<span class="publication-sjr available" title="${escapeHtml(row.sjr_status || 'Kuartil Scopus/SJR')}">
+                <span>Indeks SJR · ${escapeHtml(row.sjr_year || row.tahun || '-')}</span>
+                <strong>${escapeHtml(sjrQuartile)}</strong>
+              </span>`
+            : ''}
           <span class="publication-citations">
             <strong>${number(Number(row.sitasi) || 0)}</strong> OpenAlex
             ${row.sitasi_semantic_scholar != null
@@ -1209,7 +1227,8 @@
               }</small>`
               : ''}
           </span>
-        </div>`).join('') : '<div class="empty-state">Tidak ada publikasi yang cocok dengan pencarian.</div>';
+        </div>`;
+      }).join('') : '<div class="empty-state">Tidak ada publikasi yang cocok dengan pencarian.</div>';
     }
 
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
