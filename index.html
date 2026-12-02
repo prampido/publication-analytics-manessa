@@ -398,20 +398,8 @@
       vertical-align: 1px;
     }
     .pdf-badge.fallback { color: #7d613d; background: #f5f0e7; }
-    .pdf-coverage {
-      display: inline-block;
-      margin: -4px 0 15px;
-      padding: 5px 8px;
-      border: 1px solid #d5e2d9;
-      border-radius: 7px;
-      color: #28614e;
-      background: #edf4ef;
-      font-size: 10px;
-      font-weight: 700;
-    }
     :root[data-theme="dark"] .pdf-badge { color: #bce2cc; background: #24382e; }
     :root[data-theme="dark"] .pdf-badge.fallback { color: #e0c49a; background: #403626; }
-    :root[data-theme="dark"] .pdf-coverage { border-color: #3b5748; color: #bce2cc; background: #24382e; }
     .publication-citations { color: var(--green); text-align: right; font-size: 11px; white-space: nowrap; }
     .publication-citations strong { display: block; font-size: 14px; }
     .empty-state { padding: 24px 0; color: var(--muted); font-size: 13px; text-align: center; }
@@ -554,7 +542,6 @@
 
     <section class="panel" style="margin-top:16px">
       <h2>Daftar publikasi</h2>
-      <div class="pdf-coverage" id="pdfCoverage"></div>
       <div class="toolbar">
         <span id="publicationCount" class="result-count"></span>
         <div class="toolbar-actions">
@@ -668,9 +655,6 @@
       const years = publications.map(r => Number(r.tahun)).filter(Boolean);
       const oa = publications.filter(r => r.open_access === true).length;
       const doiCount = publications.filter(r => r.doi).length;
-      const directPdfCount = publications.filter(r => r.pdf_url).length;
-      document.getElementById('pdfCoverage').textContent =
-        `${number(directPdfCount)} PDF langsung · ${number(total - directPdfCount)} halaman publikasi sebagai fallback`;
       const byYear = {};
       years.forEach(year => { byYear[year] = (byYear[year] || 0) + 1; });
       const peak = Object.entries(byYear).sort((a, b) => Number(b[1]) - Number(a[1]) || Number(b[0]) - Number(a[0]))[0];
