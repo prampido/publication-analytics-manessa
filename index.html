@@ -554,6 +554,8 @@
           <input id="repositoryQuery" type="search" minlength="3" maxlength="300" placeholder="Contoh: perubahan tutupan lahan gambut" required>
           <button class="action-button" type="submit" data-provider="garuda">Cari di GARUDA</button>
           <button class="action-button" type="submit" data-provider="scholar">Cari di Google Scholar</button>
+          <button class="action-button" type="submit" data-provider="wos">Cari di Web of Science</button>
+          <button class="action-button" type="submit" data-provider="scopus">Cari di Scopus</button>
         </div>
       </form>
       <p class="repository-search-status" id="repositorySearchStatus" role="status" aria-live="polite"></p>
@@ -835,14 +837,33 @@
       }
 
       const provider = event.submitter?.dataset.provider || 'garuda';
-      const searchUrl = new URL(provider === 'scholar'
-        ? 'https://scholar.google.com/scholar'
-        : 'https://garuda.kemdiktisaintek.go.id/documents');
-      searchUrl.searchParams.set('q', query);
+      const searchUrl = new URL({
+        garuda: 'https://garuda.kemdiktisaintek.go.id/documents',
+        scholar: 'https://scholar.google.com/scholar',
+        wos: 'https://www.webofscience.com/wos/woscc/general-summary',
+        scopus: 'https://www.scopus.com/results/results.uri'
+      }[provider] || 'https://garuda.kemdiktisaintek.go.id/documents');
+      if (provider === 'wos') {
+        searchUrl.searchParams.set('queryJson', JSON.stringify([
+          { rowBoolean: null, rowField: 'TS', rowText: query }
+        ]));
+      } else if (provider === 'scopus') {
+        searchUrl.searchParams.set('st1', query);
+        searchUrl.searchParams.set('origin', 'searchbasic');
+      } else {
+        searchUrl.searchParams.set('q', query);
+      }
       window.open(searchUrl.href, '_blank', 'noopener,noreferrer');
-      status.textContent = provider === 'scholar'
-        ? 'Membuka hasil Google Scholar di tab baru.'
-        : 'Membuka hasil GARUDA di tab baru.';
+      const providerLabels = {
+        garuda: 'GARUDA',
+        scholar: 'Google Scholar',
+        wos: 'Web of Science',
+        scopus: 'Scopus'
+      };
+      const accessNote = ['wos', 'scopus'].includes(provider)
+        ? ' Akses mungkin memerlukan langganan atau login institusi.'
+        : '';
+      status.textContent = `Membuka hasil ${providerLabels[provider] || providerLabels.garuda} di tab baru.${accessNote}`;
     }
 
     function setTheme(theme) {
