@@ -46,24 +46,26 @@
     }
     header {
       position: relative;
+      overflow: hidden;
       padding: 60px 28px 58px;
       color: #f5f6ef;
       background:
         radial-gradient(ellipse at 86% 12%, rgba(128, 164, 117, .25), transparent 34%),
         linear-gradient(115deg, #173b34, #102923 70%);
     }
-    header::after {
+    .hero-globe {
       position: absolute;
-      top: -230px;
-      right: -100px;
-      width: 520px;
-      height: 520px;
-      border: 1px solid rgba(222, 237, 220, .12);
-      border-radius: 50%;
-      box-shadow: 0 0 0 42px rgba(222, 237, 220, .025), 0 0 0 100px rgba(222, 237, 220, .02);
-      content: "";
+      top: -190px;
+      right: -45px;
+      width: min(54vw, 650px);
+      opacity: .76;
       pointer-events: none;
     }
+    .hero-globe svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .globe-grid { fill: none; stroke: rgba(192, 220, 199, .17); stroke-width: 1; }
+    .globe-land { fill: rgba(170, 205, 178, .12); stroke: rgba(190, 220, 197, .15); stroke-width: 1; }
+    .globe-orbit { fill: none; stroke: rgba(199, 224, 204, .22); stroke-width: 1; }
+    .globe-node { fill: #b7d59e; filter: drop-shadow(0 0 5px rgba(183, 213, 158, .8)); }
     .hero-inner { position: relative; z-index: 1; max-width: 1320px; margin: auto; }
     .eyebrow {
       display: flex;
@@ -422,7 +424,7 @@
     }
     @media (max-width: 720px) {
       header { padding: 48px 20px 48px; }
-      header::after { top: -300px; right: -300px; }
+      .hero-globe { top: -120px; right: -285px; width: 500px; opacity: .42; }
       .hero-row { align-items: start; flex-direction: column; }
       .source-note { display: none; }
       main { padding: 0 14px 20px; }
@@ -454,6 +456,41 @@
 </head>
 <body>
   <header>
+    <div class="hero-globe" aria-hidden="true">
+      <svg viewBox="0 0 520 520" role="presentation">
+        <defs>
+          <radialGradient id="globeOcean" cx="32%" cy="28%" r="76%">
+            <stop offset="0" stop-color="#a8c8a9" stop-opacity=".19"/>
+            <stop offset=".62" stop-color="#6e9a87" stop-opacity=".08"/>
+            <stop offset="1" stop-color="#071d2b" stop-opacity=".4"/>
+          </radialGradient>
+          <clipPath id="globeClip">
+            <circle cx="260" cy="260" r="190"/>
+          </clipPath>
+        </defs>
+        <circle cx="260" cy="260" r="190" fill="url(#globeOcean)" stroke="rgba(204,230,207,.32)" stroke-width="1.2"/>
+        <g clip-path="url(#globeClip)">
+          <g class="globe-grid">
+            <ellipse cx="260" cy="260" rx="68" ry="190"/>
+            <ellipse cx="260" cy="260" rx="132" ry="190"/>
+            <path d="M78 192 C174 224 346 224 442 192"/>
+            <path d="M70 226 C164 245 356 245 450 226"/>
+            <path d="M70 294 C164 275 356 275 450 294"/>
+            <path d="M78 328 C174 296 346 296 442 328"/>
+          </g>
+          <g class="globe-land">
+            <path d="M112 143 135 126 159 131 176 145 169 161 187 174 180 191 163 202 157 222 143 237 130 218 126 199 114 184 118 165 105 153Z"/>
+            <path d="M165 229 183 233 194 248 185 267 190 284 180 312 169 343 159 329 155 304 147 281 150 259 143 241Z"/>
+            <path d="M204 146 228 132 249 139 269 134 286 144 306 140 326 151 350 148 371 159 393 160 405 177 390 190 370 188 357 201 339 198 323 215 306 205 292 215 278 204 264 219 249 208 235 198 218 194 204 178 190 171Z"/>
+            <path d="M244 211 266 208 282 222 286 242 277 260 270 281 257 305 245 297 237 278 232 259 224 242 229 224Z"/>
+            <path d="M348 267 365 258 384 264 392 276 379 285 361 282 352 277Z"/>
+          </g>
+        </g>
+        <circle cx="260" cy="260" r="190" fill="none" stroke="rgba(204,230,207,.2)" stroke-width="1"/>
+        <ellipse class="globe-orbit" cx="260" cy="260" rx="235" ry="82" transform="rotate(-24 260 260)"/>
+        <circle class="globe-node" cx="468" cy="163" r="3"/>
+      </svg>
+    </div>
     <div class="hero-inner">
       <div class="hero-top">
         <div class="eyebrow">Ringkasan bibliometrik · OpenAlex</div>
