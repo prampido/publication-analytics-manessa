@@ -7,6 +7,7 @@ on:
     paths:
       - update_publications.py
       - .github/workflows/update-publications.yml
+      - sjr/**
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -31,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch OpenAlex, Semantic Scholar, and GARUDA records
+      - name: Fetch OpenAlex, Semantic Scholar, GARUDA, and SJR data
         run: python update_publications.py
 
       - name: Commit updated dataset

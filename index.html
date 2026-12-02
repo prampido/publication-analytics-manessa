@@ -388,7 +388,7 @@
     .chart canvas { max-height: 290px; }
     .publication-row {
       display: grid;
-      grid-template-columns: 65px minmax(0, 1fr) 92px;
+      grid-template-columns: 65px minmax(0, 1fr) 118px 92px;
       gap: 14px;
       align-items: start;
       padding: 15px 4px;
@@ -398,6 +398,24 @@
     .publication-title { color: #293b34; font-size: 13px; font-weight: 650; line-height: 1.45; text-decoration: none; }
     .publication-title:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
     .publication-meta { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .publication-sjr {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+      align-items: center;
+      padding: 5px 8px;
+      border: 1px solid #e4e9e2;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 9px;
+      text-align: center;
+    }
+    .publication-sjr strong { color: var(--ink); font-size: 11px; }
+    .publication-sjr.available { border-color: #cfe4d5; color: #28614e; }
+    .publication-sjr.available strong { color: #28614e; }
+    :root[data-theme="dark"] .publication-sjr { border-color: #3a4940; }
+    :root[data-theme="dark"] .publication-sjr.available { border-color: #3b5748; color: #bce2cc; }
+    :root[data-theme="dark"] .publication-sjr.available strong { color: #bce2cc; }
     .pdf-badge {
       display: inline-block;
       margin-left: 6px;
@@ -446,6 +464,7 @@
       .filter-select { flex: 1; }
       .repository-search-controls { grid-template-columns: 1fr; }
       .publication-row { grid-template-columns: 48px minmax(0, 1fr); gap: 9px; }
+      .publication-sjr { grid-column: 2; justify-self: start; }
       .publication-citations { grid-column: 2; text-align: left; }
       .publication-citations strong { display: inline; margin-right: 4px; }
       .publication-citations small { margin-top: 3px; }
@@ -619,6 +638,13 @@
             ? {
                 sitasi_semantic_scholar: curated.sitasi_semantic_scholar,
                 semantic_scholar_url: curated.semantic_scholar_url || ''
+              }
+            : {}),
+          ...(curated.sjr_quartile != null
+            ? {
+                sjr_quartile: curated.sjr_quartile,
+                sjr_year: curated.sjr_year,
+                sjr_status: curated.sjr_status || ''
               }
             : {}),
           research_locations: curated.research_locations || row.research_locations || []
@@ -813,7 +839,7 @@
     }
 
     function exportCSV() {
-      const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'penulis', 'sitasi', 'sitasi_semantic_scholar', 'doi', 'open_access', 'pdf_url', 'landing_url', 'semantic_scholar_url', 'url'];
+      const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'sjr_quartile', 'sjr_year', 'sjr_status', 'penulis', 'sitasi', 'sitasi_semantic_scholar', 'doi', 'open_access', 'pdf_url', 'landing_url', 'semantic_scholar_url', 'url'];
       const csvEscape = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
       const csv = [
         fields.join(','),
@@ -1155,6 +1181,10 @@
           <span>
             ${publicationLink(row) ? `<a class="publication-title" href="${escapeHtml(publicationLink(row))}" target="_blank" rel="noopener">${escapeHtml(row.judul)}</a>` : `<span class="publication-title">${escapeHtml(row.judul)}</span>`}
             <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(publicationTypeLabel(row.jenis))}<span class="pdf-badge${row.pdf_url ? '' : ' fallback'}">${row.pdf_url ? 'PDF' : 'HALAMAN ARTIKEL'}</span></div>
+          </span>
+          <span class="publication-sjr${row.sjr_quartile && row.sjr_quartile !== 'Tidak tersedia' ? ' available' : ''}" title="${escapeHtml(row.sjr_status || 'Kuartil Scopus/SJR')}">
+            <span>Indeks SJR · ${escapeHtml(row.sjr_year || row.tahun || '-')}</span>
+            <strong>${escapeHtml(row.sjr_quartile || 'Tidak tersedia')}</strong>
           </span>
           <span class="publication-citations">
             <strong>${number(Number(row.sitasi) || 0)}</strong> OpenAlex

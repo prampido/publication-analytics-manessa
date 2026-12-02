@@ -2,6 +2,7 @@
 """Refresh the static dashboard data from OpenAlex, Semantic Scholar, and GARUDA."""
 
 import argparse
+import csv
 import html
 import json
 import re
@@ -16,6 +17,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "publications.json"
+SJR_DATA_DIR = ROOT / "sjr"
 AUTHOR_NAME = "Masita Dwi Mandini Manessa"
 GARUDA_AUTHOR_ID = "2733923"
 OPENALEX_API = "https://api.openalex.org"
@@ -27,6 +29,104 @@ RETRYABLE_STATUSES = {429, 500, 502, 503, 504}
 
 def normalize(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
+
+
+def normalize_issn(value):
+    return re.sub(r"[^0-9x]", "", str(value or "").lower())
+
+
+def build_sjr_index(reader):
+    required_fields = {"Title", "Type", "Issn"}
+    fields = {field.strip() for field in (reader.fieldnames or [])}
+    if not required_fields.issubset(fields):
+        missing_fields = ", ".join(sorted(required_fields - fields))
+        raise ValueError(f"SJR CSV is missing required columns: {missing_fields}")
+    quartile_field = next(
+        (
+            field
+            for field in ("SJR Best Quartile", "SJR Quartile")
+            if field in fields
+        ),
+        None,
+    )
+    if quartile_field is None:
+        raise ValueError("SJR CSV is missing its SJR quartile column")
+
+    by_issn = {}
+    by_title = {}
+    for row in reader:
+        row = {field.strip(): value for field, value in row.items() if field}
+        if (row.get("Type") or "").strip().lower() not in {"journal", "book series"}:
+            continue
+        quartiles = set(
+            re.findall(r"\bQ[1-4]\b", (row.get(quartile_field) or "").upper())
+        )
+        if not quartiles:
+            continue
+
+        title = normalize(row.get("Title"))
+        issns = {
+            normalize_issn(value)
+            for value in re.split(r"[,;/\s]+", row.get("Issn") or "")
+            if normalize_issn(value)
+        }
+        for issn in issns:
+            by_issn.setdefault(issn, set()).update(quartiles)
+        if title:
+            by_title.setdefault(title, set()).update(quartiles)
+    return by_issn, by_title
+
+
+def load_sjr_index(year):
+    path = SJR_DATA_DIR / f"{year}.csv"
+    if not path.is_file():
+        return None
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        return build_sjr_index(csv.DictReader(file, delimiter=";"))
+
+
+def apply_sjr_quartiles(records):
+    indexes = {}
+    matched = 0
+    missing_years = set()
+    for record in records:
+        try:
+            year = int(record.get("tahun"))
+        except (TypeError, ValueError):
+            year = None
+
+        record["sjr_year"] = year
+        record["sjr_quartile"] = "Tidak tersedia"
+        if year is None:
+            record["sjr_status"] = "Tahun publikasi tidak tersedia"
+            continue
+
+        if year not in indexes:
+            indexes[year] = load_sjr_index(year)
+        index = indexes[year]
+        if index is None:
+            missing_years.add(year)
+            record["sjr_status"] = f"Tambahkan data SJR pada sjr/{year}.csv"
+            continue
+
+        by_issn, by_title = index
+        issns = record.get("venue_issn") or []
+        if isinstance(issns, str):
+            issns = [issns]
+        quartiles = set()
+        for issn in issns:
+            quartiles.update(by_issn.get(normalize_issn(issn), set()))
+        if not quartiles:
+            quartiles = by_title.get(normalize(record.get("venue")), set())
+        if quartiles:
+            record["sjr_quartile"] = " / ".join(
+                sorted(quartiles, key=lambda value: int(value[1]))
+            )
+            record["sjr_status"] = f"Kuartil SJR tahun {year}"
+            matched += 1
+        else:
+            record["sjr_status"] = f"Kuartil tidak tersedia pada data SJR tahun {year}"
+    return matched, sorted(missing_years)
 
 
 INDERA_LINK_OVERRIDE = {
@@ -104,6 +204,11 @@ def fetch_openalex_records():
             if work.get("type") == "dissertation":
                 continue
             primary_source = (work.get("primary_location") or {}).get("source") or {}
+            venue_issn = primary_source.get("issn") or []
+            if isinstance(venue_issn, str):
+                venue_issn = [venue_issn]
+            if primary_source.get("issn_l"):
+                venue_issn = [*venue_issn, primary_source["issn_l"]]
             locations = [
                 work.get("best_oa_location"),
                 work.get("primary_location"),
@@ -131,6 +236,7 @@ def fetch_openalex_records():
                 "tanggal": work.get("publication_date") or "",
                 "jenis": work.get("type") or "",
                 "venue": primary_source.get("display_name") or "",
+                "venue_issn": list(dict.fromkeys(venue_issn)),
                 "penulis": "; ".join(
                     authorship["author"]["display_name"]
                     for authorship in work.get("authorships", [])
@@ -506,7 +612,11 @@ def merge_records(existing, incoming):
 
         record = records[index]
         for field, value in incoming_record.items():
-            if field in {"research_locations", "sumber"} or value in (None, ""):
+            if (
+                field in {"research_locations", "sumber"}
+                or value in (None, "")
+                or (field == "venue_issn" and not value)
+            ):
                 continue
             if (
                 incoming_record.get("sumber") == "Semantic Scholar"
@@ -561,11 +671,14 @@ def main():
         existing,
         [*openalex_records, *semantic_scholar_records, *garuda_records],
     )
+    sjr_matched, sjr_missing_years = apply_sjr_quartiles(records)
     print(
         f"OpenAlex: {len(openalex_records)} records; "
         f"Semantic Scholar: {len(semantic_scholar_records)} records "
         f"(author {semantic_scholar_author_id}, {matched_records} matched); "
         f"GARUDA: {len(garuda_records)} records; "
+        f"SJR: {sjr_matched} quartiles matched"
+        f"{f', missing CSV years {sjr_missing_years}' if sjr_missing_years else ''}; "
         f"dashboard: {len(existing)} -> {len(records)} (+{added}, {updated} updated)"
     )
     if args.dry_run:
