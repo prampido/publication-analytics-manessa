@@ -29,22 +29,28 @@ def normalize(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
 
 
+INDERA_LINK_OVERRIDE = {
+    "doi": "10.30536/inderaja.v15i2.3342",
+    "pdf_url": "https://journal.its.ac.id/index.php/inderaja/article/download/3342/2515",
+    "landing_url": "https://journal.its.ac.id/index.php/inderaja/article/view/3342",
+}
+SPIE_LINK_OVERRIDE = {
+    "doi": "10.1117/12.2240550",
+    "landing_url": "https://doi.org/10.1117/12.2240550",
+}
 VERIFIED_LINK_OVERRIDES = {
     normalize(
         "ESTIMASI BATIMETRI DARI DATA SPOT 7 STUDI KASUS PERAIRAN GILI MATRA "
         "NUSA TENGGARA BARAT"
-    ): {
-        "doi": "10.30536/inderaja.v15i2.3342",
-        "pdf_url": "https://journal.its.ac.id/index.php/inderaja/article/download/3342/2515",
-        "landing_url": "https://journal.its.ac.id/index.php/inderaja/article/view/3342",
-    },
+    ): INDERA_LINK_OVERRIDE,
     normalize(
         "Lyzenga multispectral Bathymetry Formula for Shallow Indonesian Coral Reef: "
         "evaluation and proposed generalized coefficient"
-    ): {
-        "doi": "10.1117/12.2240550",
-        "landing_url": "https://doi.org/10.1117/12.2240550",
-    },
+    ): SPIE_LINK_OVERRIDE,
+    normalize(
+        "Lyzenga multispectral bathymetry formula for Indonesian shallow coral reef: "
+        "evaluation and proposed generalized coefficient"
+    ): SPIE_LINK_OVERRIDE,
 }
 
 
@@ -437,6 +443,43 @@ def record_keys(record):
     return (f"doi:{doi}" if doi else "", f"title:{title}" if title else "")
 
 
+def apply_verified_link_overrides(records):
+    for record in records:
+        override = VERIFIED_LINK_OVERRIDES.get(normalize(record.get("judul")))
+        if override:
+            record.update(override)
+
+    deduplicated = []
+    seen_publications = {}
+    for record in records:
+        title = normalize(record.get("judul"))
+        override = VERIFIED_LINK_OVERRIDES.get(title)
+        if not override:
+            deduplicated.append(record)
+            continue
+        doi = override["doi"]
+        if doi not in seen_publications:
+            seen_publications[doi] = len(deduplicated)
+            deduplicated.append(record)
+            continue
+
+        primary = deduplicated[seen_publications[doi]]
+        for field, value in record.items():
+            if field == "research_locations":
+                primary[field] = list(dict.fromkeys([
+                    *(primary.get(field) or []),
+                    *(value or []),
+                ]))
+            elif field in {"sitasi", "sitasi_semantic_scholar"}:
+                primary[field] = max(
+                    int(primary.get(field) or 0),
+                    int(value or 0),
+                )
+            elif primary.get(field) in (None, "", []):
+                primary[field] = value
+    return deduplicated
+
+
 def merge_records(existing, incoming):
     records = [dict(record) for record in existing]
     by_key = {}
@@ -476,12 +519,13 @@ def merge_records(existing, incoming):
         record.setdefault("research_locations", [])
         index_record(index, record)
 
-    for record in records:
-        override = VERIFIED_LINK_OVERRIDES.get(normalize(record.get("judul")))
-        if override:
-            record.update(override)
+    records = apply_verified_link_overrides(records)
 
-    updated = sum(records[index] != record for index, record in enumerate(existing))
+    updated = sum(
+        records[index] != record
+        for index, record in enumerate(existing)
+        if index < len(records)
+    ) + max(0, len(existing) - len(records))
     return records, added, updated
 
 
