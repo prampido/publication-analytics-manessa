@@ -1,6 +1,12 @@
 name: Update publication data
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - update_publications.py
+      - .github/workflows/update-publications.yml
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
