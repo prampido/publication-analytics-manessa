@@ -29,6 +29,25 @@ def normalize(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
 
 
+VERIFIED_LINK_OVERRIDES = {
+    normalize(
+        "ESTIMASI BATIMETRI DARI DATA SPOT 7 STUDI KASUS PERAIRAN GILI MATRA "
+        "NUSA TENGGARA BARAT"
+    ): {
+        "doi": "10.30536/inderaja.v15i2.3342",
+        "pdf_url": "https://journal.its.ac.id/index.php/inderaja/article/download/3342/2515",
+        "landing_url": "https://journal.its.ac.id/index.php/inderaja/article/view/3342",
+    },
+    normalize(
+        "Lyzenga multispectral Bathymetry Formula for Shallow Indonesian Coral Reef: "
+        "evaluation and proposed generalized coefficient"
+    ): {
+        "doi": "10.1117/12.2240550",
+        "landing_url": "https://doi.org/10.1117/12.2240550",
+    },
+}
+
+
 def request_bytes(url, accept, data=None):
     headers = {"Accept": accept, "User-Agent": USER_AGENT}
     if data is not None:
@@ -456,6 +475,11 @@ def merge_records(existing, incoming):
             record[field] = value
         record.setdefault("research_locations", [])
         index_record(index, record)
+
+    for record in records:
+        override = VERIFIED_LINK_OVERRIDES.get(normalize(record.get("judul")))
+        if override:
+            record.update(override)
 
     updated = sum(records[index] != record for index, record in enumerate(existing))
     return records, added, updated
