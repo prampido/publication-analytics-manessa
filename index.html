@@ -1154,7 +1154,7 @@
           <span class="publication-year">${escapeHtml(row.tahun || '-')}</span>
           <span>
             ${publicationLink(row) ? `<a class="publication-title" href="${escapeHtml(publicationLink(row))}" target="_blank" rel="noopener">${escapeHtml(row.judul)}</a>` : `<span class="publication-title">${escapeHtml(row.judul)}</span>`}
-            <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(publicationTypeLabel(row.jenis))}<span class="pdf-badge${row.pdf_url ? '' : ' fallback'}">${row.pdf_url ? 'PDF LANGSUNG' : 'HALAMAN ARTIKEL'}</span></div>
+            <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(publicationTypeLabel(row.jenis))}<span class="pdf-badge${row.pdf_url ? '' : ' fallback'}">${row.pdf_url ? 'PDF' : 'HALAMAN ARTIKEL'}</span></div>
           </span>
           <span class="publication-citations">
             <strong>${number(Number(row.sitasi) || 0)}</strong> OpenAlex
