@@ -98,33 +98,6 @@
       letter-spacing: -.8px;
       line-height: 1.12;
     }
-    h1 span { color: #c1d5b6; }
-    .source-note {
-      flex: 0 0 auto;
-      min-width: 190px;
-      padding: 15px 18px;
-      border: 1px solid rgba(226, 239, 227, .2);
-      border-radius: 12px;
-      background: rgba(255,255,255,.07);
-      backdrop-filter: blur(8px);
-    }
-    .source-note span, .source-note small {
-      display: block;
-      color: #b9d1c2;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1.15px;
-      text-transform: uppercase;
-    }
-    .source-note strong {
-      display: block;
-      margin: 6px 0 3px;
-      color: #f5f6ef;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 29px;
-      font-weight: 500;
-    }
-    .source-note small { color: #d3ded5; font-size: 10px; font-weight: 500; letter-spacing: .2px; text-transform: none; }
     .kpi {
       position: relative;
       overflow: hidden;
@@ -402,7 +375,6 @@
       header { padding: 48px 20px 48px; }
       .hero-globe { top: -120px; right: -285px; width: 500px; opacity: .42; }
       .hero-row { align-items: start; flex-direction: column; }
-      .source-note { display: none; }
       main { padding: 0 14px 20px; }
       .kpis { grid-template-columns: repeat(2, 1fr); gap: 9px; }
       .kpi { padding: 14px; }
@@ -473,14 +445,7 @@
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti ke mode gelap">◐ <span id="themeLabel">Mode gelap</span></button>
       </div>
       <div class="hero-row">
-        <div>
-          <h1>Jejak publikasi<br><span>Masita Dwi Mandini Manessa</span></h1>
-        </div>
-        <div class="source-note">
-          <span>Tahun paling produktif</span>
-          <strong id="peakYear">—</strong>
-          <small id="peakYearDetail">Menghitung dari data publikasi</small>
-        </div>
+        <h1>Masita Dwi Mandini Manessa</h1>
       </div>
     </div>
   </header>
@@ -640,13 +605,6 @@
       const years = publications.map(r => Number(r.tahun)).filter(Boolean);
       const oa = publications.filter(r => r.open_access === true).length;
       const doiCount = publications.filter(r => r.doi).length;
-      const byYear = {};
-      years.forEach(year => { byYear[year] = (byYear[year] || 0) + 1; });
-      const peak = Object.entries(byYear).sort((a, b) => Number(b[1]) - Number(a[1]) || Number(b[0]) - Number(a[0]))[0];
-      document.getElementById('peakYear').textContent = peak?.[0] || '—';
-      document.getElementById('peakYearDetail').textContent = peak
-        ? `${number(peak[1])} publikasi tercatat`
-        : 'Belum ada data tahun';
       document.getElementById('kpis').innerHTML = `
         <div class="panel kpi" data-tone="blue" data-mark="PUB"><div class="label">Total publikasi</div><div class="value">${number(total)}</div><small>${years.length ? `${Math.min(...years)}–${Math.max(...years)}` : 'Rentang tahun tidak tersedia'}</small></div>
         <div class="panel kpi" data-tone="green" data-mark="CIT"><div class="label">Total sitasi</div><div class="value">${number(citations)}</div><small>Akumulasi sitasi dalam dataset</small></div>
