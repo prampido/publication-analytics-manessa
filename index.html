@@ -848,7 +848,13 @@
           { rowBoolean: null, rowField: 'TS', rowText: query }
         ]));
       } else if (provider === 'scopus') {
-        searchUrl.searchParams.set('st1', query);
+        const scopusQuery = `TITLE-ABS-KEY(${query})`;
+        searchUrl.searchParams.set('sort', 'plf-f');
+        searchUrl.searchParams.set('src', 's');
+        searchUrl.searchParams.set('sot', 'b');
+        searchUrl.searchParams.set('sdt', 'b');
+        searchUrl.searchParams.set('sl', String(scopusQuery.length));
+        searchUrl.searchParams.set('s', scopusQuery);
         searchUrl.searchParams.set('origin', 'searchbasic');
       } else {
         searchUrl.searchParams.set('q', query);
