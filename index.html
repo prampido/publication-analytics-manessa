@@ -342,6 +342,18 @@
       font-weight: 800;
     }
     .oa-center small { margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 600; }
+    .sjr-summary {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .sjr-summary h3 { margin: 0 0 4px; color: var(--ink); font-size: 12px; }
+    .sjr-summary-total { margin-bottom: 12px; color: var(--muted); font-size: 10px; }
+    .sjr-bar-row { margin: 9px 0; }
+    .sjr-fill[data-quartile="Q1"] { background: var(--green); }
+    .sjr-fill[data-quartile="Q2"] { background: var(--cyan); }
+    .sjr-fill[data-quartile="Q3"] { background: var(--yellow); }
+    .sjr-fill[data-quartile="Q4"] { background: var(--purple); }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -558,6 +570,7 @@
       <section class="panel">
         <h2>Open access</h2>
         <div class="oa-wrap" id="oaChart"></div>
+        <div class="sjr-summary" id="sjrChart"></div>
       </section>
       <section class="panel">
         <h2>Karya dengan sitasi tertinggi (OpenAlex)</h2>
@@ -931,6 +944,7 @@
         renderTrend();
         renderTypes();
         renderOA();
+        renderSJRChart();
         renderVenues();
       }
     }
@@ -991,6 +1005,7 @@
       renderTrend();
       renderTypes();
       renderOA();
+      renderSJRChart();
       renderTopCitations();
       renderVenues();
       const refreshList = () => renderLatest();
@@ -1147,6 +1162,36 @@
           <div class="bar-row"><div class="bar-label"><span><i class="legend-dot oa-dot"></i> Open access</span><strong>${oa}</strong></div></div>
           <div class="bar-row"><div class="bar-label"><span><i class="legend-dot closed-dot"></i> Tidak terbuka</span><strong>${closed}</strong></div></div>
         </div>`;
+    }
+
+    function renderSJRChart() {
+      const quartiles = ['Q1', 'Q2', 'Q3', 'Q4'];
+      const counts = Object.fromEntries(quartiles.map(quartile => [
+        quartile,
+        publications.filter(row =>
+          String(row.sjr_quartile || '').split(/\s*\/\s*/).includes(quartile)
+        ).length
+      ]));
+      const indexed = publications.filter(row =>
+        quartiles.some(quartile =>
+          String(row.sjr_quartile || '').split(/\s*\/\s*/).includes(quartile)
+        )
+      ).length;
+      const max = Math.max(...Object.values(counts), 1);
+      const host = document.getElementById('sjrChart');
+      if (!indexed) {
+        host.innerHTML = '<div class="empty-state">Belum ada data kuartil SJR.</div>';
+        return;
+      }
+
+      host.innerHTML = `
+        <h3>Komposisi kuartil SJR</h3>
+        <div class="sjr-summary-total">Kuartil pada tahun terbit · ${number(indexed)} publikasi</div>
+        ${quartiles.map(quartile => `
+          <div class="bar-row sjr-bar-row">
+            <div class="bar-label"><span>${quartile}</span><strong>${number(counts[quartile])}</strong></div>
+            <div class="bar-track"><div class="bar-fill sjr-fill" data-quartile="${quartile}" style="width:${counts[quartile] / max * 100}%"></div></div>
+          </div>`).join('')}`;
     }
 
     function renderTopCitations() {
