@@ -67,16 +67,6 @@
     .globe-orbit { fill: none; stroke: rgba(199, 224, 204, .22); stroke-width: 1; }
     .globe-node { fill: #b7d59e; filter: drop-shadow(0 0 5px rgba(183, 213, 158, .8)); }
     .hero-inner { position: relative; z-index: 1; max-width: 1320px; margin: auto; }
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      color: #b9d1c2;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-    }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .theme-toggle {
       padding: 8px 11px;
@@ -90,14 +80,6 @@
       transition: background .18s ease, border-color .18s ease;
     }
     .theme-toggle:hover { border-color: rgba(226,239,227,.5); background: rgba(255,255,255,.13); }
-    .eyebrow::before {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #a7ce8c;
-      box-shadow: 0 0 12px rgba(167, 206, 140, .8);
-      content: "";
-    }
     .hero-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 21px; }
     h1 {
       max-width: 820px;
@@ -481,7 +463,6 @@
     </div>
     <div class="hero-inner">
       <div class="hero-top">
-        <div class="eyebrow">Ringkasan bibliometrik · OpenAlex</div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti ke mode gelap">◐ <span id="themeLabel">Mode gelap</span></button>
       </div>
       <div class="hero-row">
