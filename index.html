@@ -262,6 +262,19 @@
       margin-bottom: 8px;
     }
     .bar-label strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .type-bar-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .type-bar-button:hover .bar-label { color: var(--green); }
+    .type-bar-button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 3px; }
     .venue-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bar-track { height: 7px; background: #eeefeb; border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 99px; transition: width .5s ease; }
@@ -907,9 +920,25 @@
       renderTopCitations();
       renderVenues();
       const refreshList = () => renderLatest();
-      ['search', 'yearFilter', 'typeFilter', 'accessFilter'].forEach(id => {
+      ['search', 'yearFilter', 'accessFilter'].forEach(id => {
         document.getElementById(id).addEventListener('input', refreshList);
         document.getElementById(id).addEventListener('change', refreshList);
+      });
+      const typeFilter = document.getElementById('typeFilter');
+      typeFilter.addEventListener('input', refreshList);
+      typeFilter.addEventListener('change', () => {
+        document.getElementById('publicationLimit').value = 'all';
+        refreshList();
+      });
+      document.getElementById('typeBars').addEventListener('click', event => {
+        const button = event.target.closest('[data-publication-type]');
+        if (!button) return;
+        document.getElementById('search').value = '';
+        document.getElementById('yearFilter').value = '';
+        document.getElementById('accessFilter').value = '';
+        typeFilter.value = button.dataset.publicationType;
+        typeFilter.dispatchEvent(new Event('change', { bubbles: true }));
+        document.getElementById('latestList').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       document.getElementById('publicationLimit').addEventListener('change', refreshList);
       refreshList();
@@ -1008,10 +1037,10 @@
       const colors = ['--cyan', '--green', '--yellow', '--purple', '--orange', '--muted']
         .map(name => palette.getPropertyValue(name).trim());
       document.getElementById('typeBars').innerHTML = data.map(([label, value], i) => `
-        <div class="bar-row">
-          <div class="bar-label"><span>${escapeHtml(label)}</span><strong>${value}</strong></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${value/max*100}%;background:${colors[i % colors.length]}"></div></div>
-        </div>`).join('');
+        <button class="type-bar-button bar-row" type="button" data-publication-type="${escapeHtml(label)}" aria-label="Tampilkan ${value} publikasi jenis ${escapeHtml(label)}">
+          <span class="bar-label"><span>${escapeHtml(label)}</span><strong>${value}</strong></span>
+          <span class="bar-track"><span class="bar-fill" style="display:block;width:${value/max*100}%;background:${colors[i % colors.length]}"></span></span>
+        </button>`).join('');
     }
 
     function renderOA() {
@@ -1065,7 +1094,7 @@
       return [...publications]
         .filter(row => (!needle || [row.judul, row.venue, row.doi, row.penulis].some(v => String(v || '').toLowerCase().includes(needle)))
           && (!yearFilter || Number(row.tahun) === Number(yearFilter))
-          && (!typeFilter || row.jenis === typeFilter)
+          && (!typeFilter || (row.jenis || 'Tidak diketahui') === typeFilter)
           && (accessFilter !== 'open' || row.open_access === true)
           && (accessFilter !== 'pdf' || Boolean(row.pdf_url)))
         .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '') || (b.tahun || 0) - (a.tahun || 0));
