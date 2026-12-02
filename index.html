@@ -62,10 +62,18 @@
       pointer-events: none;
     }
     .hero-globe svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .globe-surface {
+      transform-box: view-box;
+      transform-origin: center;
+      animation: globe-rotation 100s linear infinite;
+    }
     .globe-grid { fill: none; stroke: rgba(192, 220, 199, .17); stroke-width: 1; }
     .globe-land { fill: rgba(170, 205, 178, .12); stroke: rgba(190, 220, 197, .15); stroke-width: 1; }
     .globe-orbit { fill: none; stroke: rgba(199, 224, 204, .22); stroke-width: 1; }
     .globe-node { fill: #b7d59e; filter: drop-shadow(0 0 5px rgba(183, 213, 158, .8)); }
+    @keyframes globe-rotation {
+      to { transform: rotate(360deg); }
+    }
     .hero-inner { position: relative; z-index: 1; max-width: 1320px; margin: auto; }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .theme-toggle {
@@ -420,6 +428,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; }
+      .globe-surface { animation: none; }
     }
   </style>
 </head>
@@ -438,7 +447,7 @@
           </clipPath>
         </defs>
         <circle cx="260" cy="260" r="190" fill="url(#globeOcean)" stroke="rgba(204,230,207,.32)" stroke-width="1.2"/>
-        <g clip-path="url(#globeClip)">
+        <g class="globe-surface" clip-path="url(#globeClip)">
           <g class="globe-grid">
             <ellipse cx="260" cy="260" rx="68" ry="190"/>
             <ellipse cx="260" cy="260" rx="132" ry="190"/>
