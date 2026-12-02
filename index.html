@@ -820,15 +820,16 @@
     }
 
     async function loadData() {
+      const publicationsUrl = `publications.json?v=${Date.now()}`;
       try {
         const response = await fetch('/api/publications');
         if (!response.ok) throw new Error(`API publikasi mengembalikan ${response.status}`);
         const apiRows = await response.json();
-        const curatedResponse = await fetch('publications.json');
+        const curatedResponse = await fetch(publicationsUrl, { cache: 'no-store' });
         if (!curatedResponse.ok) throw new Error(`Data lokasi publikasi mengembalikan ${curatedResponse.status}`);
         publications = mergeResearchLocations(apiRows, await curatedResponse.json());
       } catch (apiError) {
-        const response = await fetch('publications.json');
+        const response = await fetch(publicationsUrl, { cache: 'no-store' });
         if (!response.ok) {
           throw new Error(`API dan data lokal gagal dimuat (${apiError.message}; HTTP ${response.status})`);
         }
