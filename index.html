@@ -69,6 +69,18 @@
     }
     .globe-grid { fill: none; stroke: rgba(192, 220, 199, .17); stroke-width: 1; }
     .globe-land { fill: rgba(170, 205, 178, .12); stroke: rgba(190, 220, 197, .15); stroke-width: 1; }
+    .globe-surface.has-research-locations > .globe-grid,
+    .globe-surface.has-research-locations > .globe-land { display: none; }
+    .research-grid { fill: none; stroke: rgba(192, 220, 199, .19); stroke-width: 1; }
+    .research-location-link { pointer-events: auto; cursor: pointer; }
+    .research-location-marker {
+      fill: #f0c66e;
+      stroke: #f8f6e8;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 0 5px rgba(240, 198, 110, .9));
+    }
+    .research-location-link:hover .research-location-marker,
+    .research-location-link:focus .research-location-marker { stroke-width: 2.5; }
     .globe-orbit { fill: none; stroke: rgba(199, 224, 204, .22); stroke-width: 1; }
     .globe-node { fill: #b7d59e; filter: drop-shadow(0 0 5px rgba(183, 213, 158, .8)); }
     @keyframes globe-rotation {
@@ -460,6 +472,8 @@
             <path d="M244 211 266 208 282 222 286 242 277 260 270 281 257 305 245 297 237 278 232 259 224 242 229 224Z"/>
             <path d="M348 267 365 258 384 264 392 276 379 285 361 282 352 277Z"/>
           </g>
+          <g id="researchLocationGrid" class="research-grid"></g>
+          <g id="researchLocationNodes"></g>
         </g>
         <circle cx="260" cy="260" r="190" fill="none" stroke="rgba(204,230,207,.2)" stroke-width="1"/>
         <ellipse class="globe-orbit" cx="260" cy="260" rx="235" ry="82" transform="rotate(-24 260 260)"/>
@@ -558,6 +572,20 @@
       .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
     const number = (value) => new Intl.NumberFormat('id-ID').format(value);
     const publicationLink = (row) => row.pdf_url || row.landing_url || row.url || '';
+    const publicationKey = (row) => {
+      const doi = String(row.doi || '').trim().toLowerCase();
+      return doi ? `doi:${doi}` : `title:${String(row.judul || '').trim().toLowerCase()}`;
+    };
+
+    function mergeResearchLocations(apiRows, curatedRows) {
+      const locationsByPublication = new Map(
+        curatedRows.map(row => [publicationKey(row), row.research_locations])
+      );
+      return apiRows.map(row => ({
+        ...row,
+        research_locations: locationsByPublication.get(publicationKey(row)) || row.research_locations || []
+      }));
+    }
 
     function safeExternalUrl(value) {
       try {
@@ -624,6 +652,119 @@
       document.getElementById('featuredPublication').hidden = false;
     }
 
+    function renderResearchGlobe() {
+      const globe = document.querySelector('.hero-globe');
+      const svg = globe.querySelector('svg');
+      const surface = document.querySelector('.globe-surface');
+      const grid = document.getElementById('researchLocationGrid');
+      const nodes = document.getElementById('researchLocationNodes');
+      grid.replaceChildren();
+      nodes.replaceChildren();
+
+      const locations = publications.flatMap(row =>
+        (Array.isArray(row.research_locations) ? row.research_locations : [])
+          .filter(location =>
+            location &&
+            location.coordinate_basis === 'source-reported' &&
+            typeof location.name === 'string' &&
+            location.name.trim() &&
+            typeof location.source_coordinates === 'string' &&
+            location.source_coordinates.trim() &&
+            safeExternalUrl(location.source_url) &&
+            typeof location.latitude === 'number' &&
+            Number.isFinite(location.latitude) &&
+            location.latitude >= -90 && location.latitude <= 90 &&
+            typeof location.longitude === 'number' &&
+            Number.isFinite(location.longitude) &&
+            location.longitude >= -180 && location.longitude <= 180
+          )
+          .map(location => ({ ...location, source_url: safeExternalUrl(location.source_url) }))
+      );
+
+      const hasLocations = locations.length > 0;
+      surface.classList.toggle('has-research-locations', hasLocations);
+      globe.setAttribute('aria-hidden', String(!hasLocations));
+      svg.setAttribute('role', hasLocations ? 'group' : 'presentation');
+      if (!hasLocations) {
+        svg.removeAttribute('aria-label');
+        return;
+      }
+
+      svg.setAttribute('aria-label', `Globe dengan ${locations.length} titik lokasi riset terverifikasi`);
+      const radians = Math.PI / 180;
+      const vectors = locations.map(location => {
+        const latitude = location.latitude * radians;
+        const longitude = location.longitude * radians;
+        return [
+          Math.cos(latitude) * Math.cos(longitude),
+          Math.cos(latitude) * Math.sin(longitude),
+          Math.sin(latitude)
+        ];
+      });
+      const center = vectors.reduce((sum, vector) => sum.map((value, index) => value + vector[index]), [0, 0, 0]);
+      const centerLongitude = Math.atan2(center[1], center[0]);
+      const centerLatitude = Math.atan2(center[2], Math.hypot(center[0], center[1]));
+      const project = (latitude, longitude) => {
+        const phi = latitude * radians;
+        const delta = longitude * radians - centerLongitude;
+        const visible = Math.sin(centerLatitude) * Math.sin(phi) +
+          Math.cos(centerLatitude) * Math.cos(phi) * Math.cos(delta);
+        if (visible < 0) return null;
+        return {
+          x: 260 + 190 * Math.cos(phi) * Math.sin(delta),
+          y: 260 - 190 * (
+            Math.cos(centerLatitude) * Math.sin(phi) -
+            Math.sin(centerLatitude) * Math.cos(phi) * Math.cos(delta)
+          )
+        };
+      };
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      const appendGridLine = coordinates => {
+        let pathData = '';
+        let drawing = false;
+        coordinates.forEach(([latitude, longitude]) => {
+          const point = project(latitude, longitude);
+          if (!point) {
+            drawing = false;
+            return;
+          }
+          pathData += `${drawing ? 'L' : 'M'}${point.x.toFixed(2)},${point.y.toFixed(2)}`;
+          drawing = true;
+        });
+        if (!pathData) return;
+        const path = document.createElementNS(svgNamespace, 'path');
+        path.setAttribute('d', pathData);
+        grid.append(path);
+      };
+
+      for (let longitude = -180; longitude <= 180; longitude += 30) {
+        appendGridLine(Array.from({ length: 91 }, (_, index) => [-90 + index * 2, longitude]));
+      }
+      for (let latitude = -60; latitude <= 60; latitude += 30) {
+        appendGridLine(Array.from({ length: 181 }, (_, index) => [latitude, -180 + index * 2]));
+      }
+
+      locations.forEach(location => {
+        const point = project(location.latitude, location.longitude);
+        if (!point) return;
+        const link = document.createElementNS(svgNamespace, 'a');
+        link.setAttribute('class', 'research-location-link');
+        link.setAttribute('href', location.source_url);
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+        link.setAttribute('aria-label', `${location.name}, ${location.source_coordinates}; buka sumber publikasi`);
+        const title = document.createElementNS(svgNamespace, 'title');
+        title.textContent = `${location.name} — ${location.source_coordinates}. Sumber: ${location.source_label || location.source_url}`;
+        const marker = document.createElementNS(svgNamespace, 'circle');
+        marker.setAttribute('class', 'research-location-marker');
+        marker.setAttribute('cx', point.x.toFixed(2));
+        marker.setAttribute('cy', point.y.toFixed(2));
+        marker.setAttribute('r', '4.5');
+        link.append(title, marker);
+        nodes.append(link);
+      });
+    }
+
     function exportCSV() {
       const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'penulis', 'sitasi', 'doi', 'open_access', 'pdf_url', 'landing_url', 'url'];
       const csvEscape = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
@@ -684,7 +825,10 @@
       try {
         const response = await fetch('/api/publications');
         if (!response.ok) throw new Error(`API publikasi mengembalikan ${response.status}`);
-        publications = await response.json();
+        const apiRows = await response.json();
+        const curatedResponse = await fetch('publications.json');
+        if (!curatedResponse.ok) throw new Error(`Data lokasi publikasi mengembalikan ${curatedResponse.status}`);
+        publications = mergeResearchLocations(apiRows, await curatedResponse.json());
       } catch (apiError) {
         const response = await fetch('publications.json');
         if (!response.ok) {
@@ -718,6 +862,7 @@
         <div class="panel kpi" data-tone="blue" data-mark="DOI"><div class="label">DOI tersedia</div><div class="value">${number(doiCount)}</div><small>${total ? (doiCount / total * 100).toFixed(1) : 0}% dari total publikasi</small></div>
       `;
       renderFeaturedPublication();
+      renderResearchGlobe();
       populateFilters();
       renderTrend();
       renderTypes();

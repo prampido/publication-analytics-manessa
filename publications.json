@@ -11,7 +11,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7160090186",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.3389/fmars.2026.1808805"
+    "landing_url": "https://doi.org/10.3389/fmars.2026.1808805",
+    "research_locations": []
   },
   {
     "judul": "Spectral detection of basal stem rot in oil palm plantations using UAV hyperspectral imagery, deep learning segmentation, and machine learning classification: a case study at the sembawa plantation",
@@ -25,7 +26,18 @@
     "open_access": true,
     "url": "https://openalex.org/W7164347402",
     "pdf_url": "https://www.frontiersin.org/journals/remote-sensing/articles/10.3389/frsen.2026.1788857/pdf",
-    "landing_url": "https://doi.org/10.3389/frsen.2026.1788857"
+    "landing_url": "https://doi.org/10.3389/frsen.2026.1788857",
+    "research_locations": [
+      {
+        "name": "Sembawa Rubber Research Institute, South Sumatra",
+        "latitude": -2.983333,
+        "longitude": 104.533333,
+        "source_coordinates": "2°59′S, 104°32′E",
+        "source_url": "https://www.frontiersin.org/journals/remote-sensing/articles/10.3389/frsen.2026.1788857/full",
+        "source_label": "Frontiers article — study-area coordinates",
+        "coordinate_basis": "source-reported"
+      }
+    ]
   },
   {
     "judul": "Supplementary material: Thermal and dynamic fronts as indicators of potential fishing zones in WPP-NRI 714 (Banda Sea), 2020–2025",
@@ -39,7 +51,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7220363581",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.5281/zenodo.23150785"
+    "landing_url": "https://doi.org/10.5281/zenodo.23150785",
+    "research_locations": []
   },
   {
     "judul": "Correction: Spatio-temporal patterns, trends, and oceanographic drivers of whale shark strandings in Indonesia",
@@ -53,7 +66,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7125503043",
     "pdf_url": "https://www.nature.com/articles/s41598-026-36867-7.pdf",
-    "landing_url": "https://doi.org/10.1038/s41598-026-36867-7"
+    "landing_url": "https://doi.org/10.1038/s41598-026-36867-7",
+    "research_locations": []
   },
   {
     "judul": "Spatio-Temporal dynamics of water quality in Telaga Kumpe, Banyumas, Central Java",
@@ -67,7 +81,18 @@
     "open_access": true,
     "url": "https://openalex.org/W7130385672",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1586/1/012032"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1586/1/012032",
+    "research_locations": [
+      {
+        "name": "Telaga Kumpe, Banyumas",
+        "latitude": -7.350394,
+        "longitude": 109.146125,
+        "source_coordinates": "7°21′1.42″S, 109°8′46.05″E",
+        "source_url": "https://iopscience.iop.org/article/10.1088/1755-1315/1586/1/012032",
+        "source_label": "IOP article — study-area coordinates",
+        "coordinate_basis": "source-reported"
+      }
+    ]
   },
   {
     "judul": "Spatiotemporal Correlation of Fishing Intensity with Vessel Tracking and Earth Observation Approach to Potential Fishing Zone in FMA-711",
@@ -81,7 +106,8 @@
     "open_access": false,
     "url": "https://openalex.org/W7143353273",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1007/s41208-026-01087-3"
+    "landing_url": "https://doi.org/10.1007/s41208-026-01087-3",
+    "research_locations": []
   },
   {
     "judul": "Revegetation analysis of Freeport Indonesia mine reclamation area using remote sensing technology",
@@ -95,7 +121,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7166888226",
     "pdf_url": "https://jdmlm.ub.ac.id/index.php/jdmlm/article/download/17693/2110",
-    "landing_url": "https://doi.org/10.15243/jdmlm.2026.133.10675"
+    "landing_url": "https://doi.org/10.15243/jdmlm.2026.133.10675",
+    "research_locations": []
   },
   {
     "judul": "Safeguarding the Forests of Southeast Asia for a Resilient Future",
@@ -109,7 +136,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7203855975",
     "pdf_url": "https://unu.edu/sites/default/files/2026-08/UNU-IAS-PB-No54-2026.pdf",
-    "landing_url": "https://doi.org/10.53326/njic0227"
+    "landing_url": "https://doi.org/10.53326/njic0227",
+    "research_locations": []
   },
   {
     "judul": "Pemodelan Spasial Bahaya dan Wilayah Terdampak Tanah Longsor Menggunakan Model LISEM di Desa Cihanjuang, Kecamatan Cimangggung, Kabupaten Sumedang",
@@ -123,7 +151,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7204788474",
     "pdf_url": "https://ejournal2.undip.ac.id/index.php/jwl/article/download/25350/pdf",
-    "landing_url": "https://doi.org/10.14710/jwl.14.2.138-160"
+    "landing_url": "https://doi.org/10.14710/jwl.14.2.138-160",
+    "research_locations": []
   },
   {
     "judul": "Seismic Deformation and Landslide Assessment Using Iterative DInSAR Analysis of the 2022 Mw 6.1 Pasaman Earthquake in Indonesia",
@@ -137,7 +166,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7211868767",
     "pdf_url": "https://www.researchsquare.com/article/rs-10557460/latest.pdf",
-    "landing_url": "https://doi.org/10.21203/rs.3.rs-10557460/v1"
+    "landing_url": "https://doi.org/10.21203/rs.3.rs-10557460/v1",
+    "research_locations": []
   },
   {
     "judul": "Climate-driven rubber leaf fall disease as a societal tipping point for smallholders in Indonesia",
@@ -151,7 +181,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7212175088",
     "pdf_url": "https://www.sciencedirect.com/science/article/pii/S294969772600038X/pdf",
-    "landing_url": "https://doi.org/10.1016/j.socimp.2026.100202"
+    "landing_url": "https://doi.org/10.1016/j.socimp.2026.100202",
+    "research_locations": []
   },
   {
     "judul": "Code and derived data: thermal and dynamic fronts as potential fishing zone indicators in WPP-NRI 714 (Banda Sea), 2020–2025",
@@ -165,7 +196,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7220372517",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.5281/zenodo.23149751"
+    "landing_url": "https://doi.org/10.5281/zenodo.23149751",
+    "research_locations": []
   },
   {
     "judul": "Spatial Relationship Between Seafloor Geomorphology and Biodiversity Extinction Risk in Indonesia Fisheries Management Area 573",
@@ -179,7 +211,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7223100920",
     "pdf_url": "https://jpips.fkip.unila.ac.id/index.php/jpg/article/download/154/257",
-    "landing_url": "https://doi.org/10.23960/jpg.v14.i2.154"
+    "landing_url": "https://doi.org/10.23960/jpg.v14.i2.154",
+    "research_locations": []
   },
   {
     "judul": "Thermal and dynamic fronts as indicators of potential fishing zones in WPP-NRI 714 (Banda Sea), 2020–2025: A benchmark of SST, SSH and combined front products against yellowfin tuna and scad fishing records",
@@ -193,7 +226,8 @@
     "open_access": false,
     "url": "https://openalex.org/W7224523463",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1016/j.rsma.2026.105607"
+    "landing_url": "https://doi.org/10.1016/j.rsma.2026.105607",
+    "research_locations": []
   },
   {
     "judul": "Balancing Urban Growth and Food Autonomy: An Integrated Machine Learning and Agricultural Statistics Framework for Local Rice Self-Sufficiency in the PNAR of Purwokerto, Indonesia",
@@ -207,7 +241,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4417245495",
     "pdf_url": "https://journals2.ums.ac.id/fg/article/download/11234/4741",
-    "landing_url": "https://doi.org/10.23917/forgeo.v39i3.11234"
+    "landing_url": "https://doi.org/10.23917/forgeo.v39i3.11234",
+    "research_locations": []
   },
   {
     "judul": "Validation of Satellite-Derived Green Canopy Cover in Rubber Plantations Using UAV and Ground Observations for Monitoring Leaf Fall Dynamics",
@@ -221,7 +256,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4409698618",
     "pdf_url": "https://www.mdpi.com/1999-4907/16/5/717/pdf?version=1745473883",
-    "landing_url": "https://doi.org/10.3390/f16050717"
+    "landing_url": "https://doi.org/10.3390/f16050717",
+    "research_locations": []
   },
   {
     "judul": "Spatio-temporal patterns, trends, and oceanographic drivers of whale shark strandings in Indonesia",
@@ -235,7 +271,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4415308590",
     "pdf_url": "https://www.nature.com/articles/s41598-025-20543-3.pdf",
-    "landing_url": "https://doi.org/10.1038/s41598-025-20543-3"
+    "landing_url": "https://doi.org/10.1038/s41598-025-20543-3",
+    "research_locations": []
   },
   {
     "judul": "Urban expansion and rice supply vulnerability: a modeling approach in proposed new autonomous region (PNAR) of Purwokerto, Indonesia",
@@ -249,7 +286,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4416992763",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1556/1/012095"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1556/1/012095",
+    "research_locations": []
   },
   {
     "judul": "TINJAUAN SISTEMATIS PRISMA: KONVERSI SAWAH MENGANCAM NERACA KETERSEDIAAN BERAS DI SUATU WILAYAH",
@@ -263,7 +301,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4411973088",
     "pdf_url": "https://jtsl.ub.ac.id/index.php/jtsl/article/download/1186/751",
-    "landing_url": "https://doi.org/10.21776/ub.jtsl.2025.012.2.11"
+    "landing_url": "https://doi.org/10.21776/ub.jtsl.2025.012.2.11",
+    "research_locations": []
   },
   {
     "judul": "Evaluating public school site suitability using GIS and AHP for equitable access and spatial sustainability in Banyumas, Indonesia",
@@ -277,7 +316,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4416992739",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1556/1/012092"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1556/1/012092",
+    "research_locations": []
   },
   {
     "judul": "Analysis of potential pelagic fishing zone research in Indonesian waters: Trend and research gaps",
@@ -291,7 +331,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7117578700",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1557/1/012041"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1557/1/012041",
+    "research_locations": []
   },
   {
     "judul": "FUTURE SUITABILITY OF TEA PLANTS -CLIMATE ANALYSIS USING REMOTE ANALYSIS IN JAVA, INDONESIA",
@@ -305,7 +346,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7217178053",
     "pdf_url": "https://ejournal.brin.go.id/ijreses/article/download/13729/10677",
-    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/13729"
+    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/13729",
+    "research_locations": []
   },
   {
     "judul": "Analysis of urban environmental comfort using Landsat-8 multitemporal data and Artificial Neural Network",
@@ -319,7 +361,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4409017029",
     "pdf_url": "https://jdmlm.ub.ac.id/index.php/jdmlm/article/download/17055/1426",
-    "landing_url": "https://doi.org/10.15243/jdmlm.2025.123.7591"
+    "landing_url": "https://doi.org/10.15243/jdmlm.2025.123.7591",
+    "research_locations": []
   },
   {
     "judul": "Community-based mangrove ecosystem management for sustainable tourism in Sukakerta village, Karawang regency",
@@ -333,7 +376,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4412116041",
     "pdf_url": "https://api.taylorfrancis.com/content/chapters/oa-edit/download?identifierName=doi&identifierValue=10.1201/9781003645542-9&type=chapterpdf",
-    "landing_url": "https://doi.org/10.1201/9781003645542-9"
+    "landing_url": "https://doi.org/10.1201/9781003645542-9",
+    "research_locations": []
   },
   {
     "judul": "Seismic and Landslide Hazard Assessment Using Iterative Observation DInSAR: Insights from the 2022 Mw 6.1 Pasaman Earthquake, Indonesia",
@@ -347,7 +391,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4413916463",
     "pdf_url": "https://www.researchsquare.com/article/rs-7353311/latest.pdf",
-    "landing_url": "https://doi.org/10.21203/rs.3.rs-7353311/v1"
+    "landing_url": "https://doi.org/10.21203/rs.3.rs-7353311/v1",
+    "research_locations": []
   },
   {
     "judul": "Shallow water reflectance modeling using visible wavelength remote sensing in Kepulauan Seribu of Jakarta, Indonesia: For a climate change mitigation and adaptation database",
@@ -361,7 +406,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4415341835",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1016/j.rsma.2025.104573"
+    "landing_url": "https://doi.org/10.1016/j.rsma.2025.104573",
+    "research_locations": []
   },
   {
     "judul": "Spatiotemporal green canopy dynamics and yield resilience under climate and disease stress in rubber plantations",
@@ -375,7 +421,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4416415920",
     "pdf_url": "https://www.researchsquare.com/article/rs-6624962/latest.pdf",
-    "landing_url": "https://doi.org/10.21203/rs.3.rs-6624962/v1"
+    "landing_url": "https://doi.org/10.21203/rs.3.rs-6624962/v1",
+    "research_locations": []
   },
   {
     "judul": "Spatial temporal distribution of particulate matter emission in Purwokerto, Banyumas, Central Java",
@@ -389,7 +436,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4416992797",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1556/1/012013"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1556/1/012013",
+    "research_locations": []
   },
   {
     "judul": "ANALISIS SPATIO-TEMPORAL PERUBAHAN TUTUPAN LAHAN DAN KAITANNYA DENGAN TEMPERATUR PERMUKAAN LAHAN DI DESA CIPUTRI PERIODE 2005-2035",
@@ -403,7 +451,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4411744402",
     "pdf_url": "https://jtsl.ub.ac.id/index.php/jtsl/article/download/1176/755",
-    "landing_url": "https://doi.org/10.21776/ub.jtsl.2025.012.2.16"
+    "landing_url": "https://doi.org/10.21776/ub.jtsl.2025.012.2.16",
+    "research_locations": []
   },
   {
     "judul": "Detection of Leaf Fall Disease in Sembawa Rubber Plantation Through Feature Extraction Model and Clustering Methods",
@@ -417,7 +466,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4413953648",
     "pdf_url": "https://thesai.org/Downloads/Volume16No8/Paper_30-Detection_of_Leaf_Fall_Disease_in_Sembawa_Rubber_Plantation.pdf",
-    "landing_url": "https://doi.org/10.14569/ijacsa.2025.0160830"
+    "landing_url": "https://doi.org/10.14569/ijacsa.2025.0160830",
+    "research_locations": []
   },
   {
     "judul": "SPATIAL TEMPORAL ANALYSIS OF LAND USE CHANGES IN AREAS VULNERABLE TO EARTHQUAKES AND LANDSLIDES, (Case Study: Cianjur Regency)",
@@ -431,7 +481,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7217020628",
     "pdf_url": "https://ejournal.brin.go.id/ijreses/article/download/13679/10639",
-    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/13679"
+    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/13679",
+    "research_locations": []
   },
   {
     "judul": "MARINE CRIME IN INDONESIA: A SPATIO-TEMPORAL ASSESSMENT OF EMERGING TRENDS AND HOTSPOTS",
@@ -445,7 +496,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7217604310",
     "pdf_url": "https://ejournal.brin.go.id/ijreses/article/download/7089/8856",
-    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/7089"
+    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/7089",
+    "research_locations": []
   },
   {
     "judul": "SPATIAL ANALYSIS OF LAND USE AND LAND COVER VARIATIONS AFFECTING TEA PRODUCTION IN GUNUNGMAS PLANTATION THROUGH REMOTE SENSING TECHNIQUES",
@@ -459,7 +511,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7218090675",
     "pdf_url": "https://ejournal.brin.go.id/ijreses/article/download/13760/10695",
-    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/13760"
+    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/13760",
+    "research_locations": []
   },
   {
     "judul": "UTILIZING REMOTE SENSING AND MACHINE LEARNING FOR ECOSYSTEM SERVICES MAPPING AT GUNUNG MAS TEA PLANTATION",
@@ -473,7 +526,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7218164313",
     "pdf_url": "https://ejournal.brin.go.id/ijreses/article/download/13747/10685",
-    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/13747"
+    "landing_url": "https://ejournal.brin.go.id/ijreses/article/view/13747",
+    "research_locations": []
   },
   {
     "judul": "Analyzing Farmers’ Engagement with Sustainable Agricultural Policies: Insights from Indonesia’s LP2B Initiatives",
@@ -487,7 +541,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4399190028",
     "pdf_url": "https://journal.ipb.ac.id/index.php/jpsl/article/download/49028/28136",
-    "landing_url": "https://doi.org/10.29244/jpsl.14.2.241"
+    "landing_url": "https://doi.org/10.29244/jpsl.14.2.241",
+    "research_locations": []
   },
   {
     "judul": "Assessing Derawan Island’s Coral Reefs over Two Decades: A Machine Learning Classification Perspective",
@@ -501,7 +556,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4390789570",
     "pdf_url": "https://www.mdpi.com/1424-8220/24/2/466/pdf?version=1705040856",
-    "landing_url": "https://doi.org/10.3390/s24020466"
+    "landing_url": "https://doi.org/10.3390/s24020466",
+    "research_locations": []
   },
   {
     "judul": "ANALISIS PERKEMBANGAN LAHAN TERBANGUN BERDASARKAN METODE SUPERVISED CLASSIFICATION MENGGUNAKAN GOOGLE EARTH ENGINE (STUDI KASUS: DESA CIPUTI, KECAMATAN PACET, KAB.CIANJUR)",
@@ -515,7 +571,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4400217915",
     "pdf_url": "https://jtsl.ub.ac.id/index.php/jtsl/article/download/1054/711",
-    "landing_url": "http://dx.doi.org/10.21776/ub.jtsl.2024.011.2.11"
+    "landing_url": "http://dx.doi.org/10.21776/ub.jtsl.2024.011.2.11",
+    "research_locations": []
   },
   {
     "judul": "Study on Spatio-temporal Distribution of Chlorophyll-a on Pelagic Catch Productivity in Muara Bendera, West Java, Indonesia",
@@ -529,7 +586,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4404018398",
     "pdf_url": "https://e-journal.unair.ac.id/JIPK/article/download/55940/29591",
-    "landing_url": "https://doi.org/10.20473/jipk.v16i2.55940"
+    "landing_url": "https://doi.org/10.20473/jipk.v16i2.55940",
+    "research_locations": []
   },
   {
     "judul": "Pemetaan Tingkat Bahaya Erosi di Desa Ciputri",
@@ -543,7 +601,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4401312569",
     "pdf_url": "",
-    "landing_url": "http://dx.doi.org/10.23887/mkg.v25i1.73245"
+    "landing_url": "http://dx.doi.org/10.23887/mkg.v25i1.73245",
+    "research_locations": []
   },
   {
     "judul": "Development of empirical CDOM algorithm for Sentinel-2 using the Gloria dataset",
@@ -557,7 +616,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4391308925",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1117/12.3009622"
+    "landing_url": "https://doi.org/10.1117/12.3009622",
+    "research_locations": []
   },
   {
     "judul": "A study on spatio-temporal trend of rubber leaf fall phenomenon using planetscope multi-index vegetation imagery in relations to climatological conditions",
@@ -571,7 +631,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4401181881",
     "pdf_url": "https://journal-iasssf.com/index.php/EAM/article/download/906/626",
-    "landing_url": "https://doi.org/10.61511/eam.v2i1.2024.906"
+    "landing_url": "https://doi.org/10.61511/eam.v2i1.2024.906",
+    "research_locations": []
   },
   {
     "judul": "Analisis Curah Hujan Dominan Desa Ciputri: Risiko Bencana Hidroklimatologi",
@@ -585,7 +646,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4401312490",
     "pdf_url": "",
-    "landing_url": "http://dx.doi.org/10.23887/mkg.v25i1.73029"
+    "landing_url": "http://dx.doi.org/10.23887/mkg.v25i1.73029",
+    "research_locations": []
   },
   {
     "judul": "Accuracy test of GEBCO bathymetry data in the Flores Sea",
@@ -599,7 +661,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4391308902",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1117/12.3009694"
+    "landing_url": "https://doi.org/10.1117/12.3009694",
+    "research_locations": []
   },
   {
     "judul": "KAJIAN ESTIMASI UMUR TEGAKAN KARET DAN HUBUNGANNYA TERHADAP PRODUKTIVITAS LATEKS MENGGUNAKAN CITRA SENTINEL-2 DAN REGRESI LINIER BERGANDA",
@@ -613,7 +676,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4399930857",
     "pdf_url": "https://ejournal.puslitkaret.co.id/index.php/jpk/article/download/891/642",
-    "landing_url": "http://dx.doi.org/10.22302/ppk.jpk.v42i1.891"
+    "landing_url": "http://dx.doi.org/10.22302/ppk.jpk.v42i1.891",
+    "research_locations": []
   },
   {
     "judul": "Machine learning approach to assess rubber plant health through canopy density mapping using very high-resolution aerial photographs",
@@ -627,7 +691,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4391323936",
     "pdf_url": "",
-    "landing_url": "http://dx.doi.org/10.1117/12.3009628"
+    "landing_url": "http://dx.doi.org/10.1117/12.3009628",
+    "research_locations": []
   },
   {
     "judul": "Multitemporal Analysis of Seagrass Dynamics on Derawan Island (2003–2021) Using Remote Sensing Techniques",
@@ -641,7 +706,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4394717433",
     "pdf_url": "https://ejournal.undip.ac.id/index.php/ijms/article/download/51417/pdf",
-    "landing_url": "https://doi.org/10.14710/ik.ijms.29.1.1-14"
+    "landing_url": "https://doi.org/10.14710/ik.ijms.29.1.1-14",
+    "research_locations": []
   },
   {
     "judul": "The Movement of Cimandiri Fault, Sukabumi, West Java: A Vertical Deformation Analysis Using DInSAR-True Vertical Displacement Method",
@@ -655,7 +721,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4397021329",
     "pdf_url": "https://ijog.geologi.esdm.go.id/index.php/IJOG/article/download/950/459",
-    "landing_url": "https://doi.org/10.17014/ijog.11.1.35-44"
+    "landing_url": "https://doi.org/10.17014/ijog.11.1.35-44",
+    "research_locations": []
   },
   {
     "judul": "DISTRIBUSI SPASIAL KESEHATAN TANAMAN KARET MENGGUNAKAN SENTINEL-1",
@@ -669,7 +736,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4399999407",
     "pdf_url": "https://ejournal.puslitkaret.co.id/index.php/jpk/article/download/881/655",
-    "landing_url": "http://dx.doi.org/10.22302/ppk.jpk.v42i1.881"
+    "landing_url": "http://dx.doi.org/10.22302/ppk.jpk.v42i1.881",
+    "research_locations": []
   },
   {
     "judul": "Spatial Phenology and Rice Productivity Estimation Based on Vegetation Indices in Wargasetra Village Using Planet Fusion Satellite Imagery",
@@ -683,7 +751,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4405644862",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1080/23754931.2024.2423287"
+    "landing_url": "https://doi.org/10.1080/23754931.2024.2423287",
+    "research_locations": []
   },
   {
     "judul": "Inherent Optical Properties Attenuation Coefficient Modelling for Optical Shallow Water in Kepulauan Seribu of Jakarta, Indonesia",
@@ -697,7 +766,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4399847701",
     "pdf_url": "https://ejournal.undip.ac.id/index.php/ijms/article/download/60149/pdf",
-    "landing_url": "http://dx.doi.org/10.14710/ik.ijms.29.2.222-232"
+    "landing_url": "http://dx.doi.org/10.14710/ik.ijms.29.2.222-232",
+    "research_locations": []
   },
   {
     "judul": "Analisis Spasial Rute Evakuasi Bencana di Desa Ciputri, Kecamatan Pacet, Kabupaten Cianjur, Provinsi Jawa Barat",
@@ -711,7 +781,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4400775758",
     "pdf_url": "https://journal.uhamka.ac.id/index.php/jgel/article/download/13815/4525",
-    "landing_url": "http://dx.doi.org/10.22236/jgel.v8i2.13815"
+    "landing_url": "http://dx.doi.org/10.22236/jgel.v8i2.13815",
+    "research_locations": []
   },
   {
     "judul": "Decadal Monitoring of Upwelling Dynamics in Satonda Island Waters Using Landsat-8 and Machine Learning Regression",
@@ -725,7 +796,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4402144614",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.19184/geosi.v9i2.47203"
+    "landing_url": "https://doi.org/10.19184/geosi.v9i2.47203",
+    "research_locations": []
   },
   {
     "judul": "Multispectral Insights into Turbidity Variations Over Time in The Derawan Island",
@@ -739,7 +811,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4404228597",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/1406/1/012011/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1406/1/012011"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1406/1/012011",
+    "research_locations": []
   },
   {
     "judul": "Identifikasi Potensi Wisata Di Desa Ciputri Kecamatan Pacet Kabupaten Cianjur",
@@ -753,7 +826,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4409685115",
     "pdf_url": "https://ejournal.undiksha.ac.id/index.php/JJPG/article/download/76701/31079",
-    "landing_url": "https://doi.org/10.23887/jjpg.v12i3.76701"
+    "landing_url": "https://doi.org/10.23887/jjpg.v12i3.76701",
+    "research_locations": []
   },
   {
     "judul": "Analisis Uji Akurasi Horisontal Peta Tutupan Lahan berbasis UAV RTK Multispektral Desa Ciputri",
@@ -767,7 +841,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4415566320",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.23887/mkg.v25i2.79124"
+    "landing_url": "https://doi.org/10.23887/mkg.v25i2.79124",
+    "research_locations": []
   },
   {
     "judul": "Visualisasi dan Analisis Sebaran Data Sekolah (SD, SMP dan SMA) di Kota Bengkulu Menggunakan Geocoding R",
@@ -781,7 +856,8 @@
     "open_access": true,
     "url": "https://openalex.org/W7213939432",
     "pdf_url": "https://journal.ummat.ac.id/index.php/justek/article/download/22131/pdf",
-    "landing_url": "https://doi.org/10.31764/justek.v7i2.22131"
+    "landing_url": "https://doi.org/10.31764/justek.v7i2.22131",
+    "research_locations": []
   },
   {
     "judul": "Time series pattern of radar vegetation index over rubber tree infected by Pestalotiopsis sp. leaf fall disease",
@@ -795,7 +871,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4391308851",
     "pdf_url": "",
-    "landing_url": "http://dx.doi.org/10.1117/12.3009632"
+    "landing_url": "http://dx.doi.org/10.1117/12.3009632",
+    "research_locations": []
   },
   {
     "judul": "Thermal Comfort of The Palabuhanratu Tourism Area",
@@ -809,7 +886,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4391406379",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1291/1/012015"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1291/1/012015",
+    "research_locations": []
   },
   {
     "judul": "Diurnal Patterns of Surface Wind at Palabuhanratu, using ERA5 Global Reanalysis Data",
@@ -823,7 +901,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4391406440",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1291/1/012021"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1291/1/012021",
+    "research_locations": []
   },
   {
     "judul": "Empirical Models for Estimation of Global Daily Solar Radiation in Indonesia",
@@ -837,7 +916,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4399345385",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1007/978-981-97-0740-9_23"
+    "landing_url": "https://doi.org/10.1007/978-981-97-0740-9_23",
+    "research_locations": []
   },
   {
     "judul": "Analysis of the Suitability of Clove Plants in Pelabuhan Ratu Sub-District",
@@ -851,7 +931,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4401312456",
     "pdf_url": "https://ejournal.undiksha.ac.id/index.php/JJPG/article/download/69342/28885",
-    "landing_url": "http://dx.doi.org/10.23887/jjpg.v12i01.69342"
+    "landing_url": "http://dx.doi.org/10.23887/jjpg.v12i01.69342",
+    "research_locations": []
   },
   {
     "judul": "Suitability of Mangrove Tourism Areas in Cilamaya Wetan District, Karawang Regency",
@@ -865,7 +946,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4385990642",
     "pdf_url": "https://journals.ums.ac.id/index.php/fg/article/download/19852/8426",
-    "landing_url": "https://doi.org/10.23917/forgeo.v37i1.19852"
+    "landing_url": "https://doi.org/10.23917/forgeo.v37i1.19852",
+    "research_locations": []
   },
   {
     "judul": "Mangrove ecosystem management in Indonesia: Review, limitation, gap, and knowledge",
@@ -879,7 +961,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4362511273",
     "pdf_url": "https://so04.tci-thaijo.org/index.php/MTR/article/download/262310/178964",
-    "landing_url": "https://doi.org/10.33175/mtr.2023.262310"
+    "landing_url": "https://doi.org/10.33175/mtr.2023.262310",
+    "research_locations": []
   },
   {
     "judul": "Generating Evacuation Route for Tsunami Evacuation Based on Megathrust Scenario Hazard Model in Palabuhanratu Village, Sukabumi, West Java",
@@ -893,7 +976,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4381248999",
     "pdf_url": "https://jurnal.usk.ac.id/IJDM/article/download/31148/pdf",
-    "landing_url": "https://doi.org/10.24815/ijdm.v6i1.31148"
+    "landing_url": "https://doi.org/10.24815/ijdm.v6i1.31148",
+    "research_locations": []
   },
   {
     "judul": "SPATIAL MACHINE LEARNING FOR MONITORING TEA LEAVES AND CROP YIELD ESTIMATION USING SENTINEL-2 IMAGERY, (A Case of Gunung Mas Plantation, Bogor)",
@@ -907,7 +991,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4383268014",
     "pdf_url": "https://jurnal.lapan.go.id/index.php/ijreses/article/download/3830/2858",
-    "landing_url": "https://doi.org/10.30536/j.ijreses.2022.v19.a3830"
+    "landing_url": "https://doi.org/10.30536/j.ijreses.2022.v19.a3830",
+    "research_locations": []
   },
   {
     "judul": "Coastal vulnerability assessment for the megacity of Jakarta, Indonesia under enhanced sea-level rise and land subsidence",
@@ -921,7 +1006,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4378696176",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1016/b978-0-443-18707-0.00023-0"
+    "landing_url": "https://doi.org/10.1016/b978-0-443-18707-0.00023-0",
+    "research_locations": []
   },
   {
     "judul": "Zone-Based Tourism Planning Using Satellite Imagery",
@@ -935,7 +1021,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4390572373",
     "pdf_url": "https://jurnal.pusbindiklatren.bappenas.go.id/lib/jisdep/article/download/441/180",
-    "landing_url": "http://dx.doi.org/10.46456/jisdep.v4i3.441"
+    "landing_url": "http://dx.doi.org/10.46456/jisdep.v4i3.441",
+    "research_locations": []
   },
   {
     "judul": "Optimized Artificial Neural Network for the Classification of Urban Environment Comfort using Landsat-8 Remote Sensing Data in Greater Jakarta Area, Indonesia",
@@ -949,7 +1036,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4379538175",
     "pdf_url": "https://journal.yrpipku.com/index.php/jaets/article/download/1760/1300",
-    "landing_url": "https://doi.org/10.37385/jaets.v4i2.1760"
+    "landing_url": "https://doi.org/10.37385/jaets.v4i2.1760",
+    "research_locations": []
   },
   {
     "judul": "A bibliometric analysis of urban environment quality studies based on satellite remote sensing data",
@@ -963,7 +1051,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4389584087",
     "pdf_url": "",
-    "landing_url": "http://dx.doi.org/10.1063/5.0183687"
+    "landing_url": "http://dx.doi.org/10.1063/5.0183687",
+    "research_locations": []
   },
   {
     "judul": "TEA PLANT HEALTH RESEARCH USING SPECTROMETER",
@@ -977,7 +1066,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4383268034",
     "pdf_url": "https://jurnal.lapan.go.id/index.php/ijreses/article/download/3831/2864",
-    "landing_url": "https://doi.org/10.30536/j.ijreses.2022.v19.a3831"
+    "landing_url": "https://doi.org/10.30536/j.ijreses.2022.v19.a3831",
+    "research_locations": []
   },
   {
     "judul": "Study of rubber leaf disease using hyperspectral reflectance",
@@ -991,7 +1081,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4377232805",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1117/12.2646516"
+    "landing_url": "https://doi.org/10.1117/12.2646516",
+    "research_locations": []
   },
   {
     "judul": "KAJIAN KUALITAS AIR DI PERAIRAN DESA SUMBERKIMA DAN DESA PEMUTERAN, KECAMATAN GEROKGAK, KABUPATEN BULELENG, PROVINSI BALI",
@@ -1005,7 +1096,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4389463501",
     "pdf_url": "https://ojs.unud.ac.id/index.php/ECOTROPHIC/article/download/102775/52412",
-    "landing_url": "http://dx.doi.org/10.24843/ejes.2023.v17.i02.p04"
+    "landing_url": "http://dx.doi.org/10.24843/ejes.2023.v17.i02.p04",
+    "research_locations": []
   },
   {
     "judul": "VEGETATION INDICES FROM LANDSAT-8 DATA IN PALABUHANRATU",
@@ -1019,7 +1111,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4383227374",
     "pdf_url": "https://jurnal.lapan.go.id/index.php/ijreses/article/download/3829/2883",
-    "landing_url": "http://dx.doi.org/10.30536/j.ijreses.2023.v20.a3829"
+    "landing_url": "http://dx.doi.org/10.30536/j.ijreses.2023.v20.a3829",
+    "research_locations": []
   },
   {
     "judul": "Age Estimation of Paddy using Sentinel-2 Imagery: A Case Study in Java Island, Indonesia",
@@ -1033,7 +1126,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4388105445",
     "pdf_url": "https://agrivita.ub.ac.id/index.php/agrivita/article/download/3106/1605",
-    "landing_url": "http://dx.doi.org/10.17503/agrivita.v41i0.3106"
+    "landing_url": "http://dx.doi.org/10.17503/agrivita.v41i0.3106",
+    "research_locations": []
   },
   {
     "judul": "THE SPATIO-TEMPORAL DYNAMIC IN WATER NEAR PALABUHAN RATU COAL FIRE PLANT, SUKABUMI, WEST JAVA",
@@ -1047,7 +1141,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4383227408",
     "pdf_url": "https://jurnal.lapan.go.id/index.php/ijreses/article/download/3812/2878",
-    "landing_url": "http://dx.doi.org/10.30536/j.ijreses.2023.v20.a3812"
+    "landing_url": "http://dx.doi.org/10.30536/j.ijreses.2023.v20.a3812",
+    "research_locations": []
   },
   {
     "judul": "Environmental Quality Analysis of Settlement Around the Electric Steam Power Plant (PLTU) Palabuhanratu, Sukabumi, West Java",
@@ -1061,7 +1156,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4391911775",
     "pdf_url": "https://ejournal.undip.ac.id/index.php/ilmulingkungan/article/download/50670/pdf",
-    "landing_url": "http://dx.doi.org/10.14710/jil.22.2.326-333"
+    "landing_url": "http://dx.doi.org/10.14710/jil.22.2.326-333",
+    "research_locations": []
   },
   {
     "judul": "A SPATIAL STUDY OF LAND AND FOREST FIRE-PRONE AREAS IN SITUBONDO REGENCY, EAST JAVA PROVINCE",
@@ -1075,7 +1171,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4378380227",
     "pdf_url": "https://ojs.unud.ac.id/index.php/ecotrophic/article/download/96538/49863",
-    "landing_url": "http://dx.doi.org/10.24843/ejes.2023.v17.i01.p01"
+    "landing_url": "http://dx.doi.org/10.24843/ejes.2023.v17.i01.p01",
+    "research_locations": []
   },
   {
     "judul": "Testing the Generalize Empirical Coefficient from Multispectral Satellite-Derived Bathymetry Over Indonesia Shallow Water",
@@ -1089,7 +1186,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4387829415",
     "pdf_url": "",
-    "landing_url": "http://dx.doi.org/10.1109/igarss52108.2023.10281400"
+    "landing_url": "http://dx.doi.org/10.1109/igarss52108.2023.10281400",
+    "research_locations": []
   },
   {
     "judul": "Relative and Absolute Sea Level Change Variability in The Palabuhanratu Bay Waters",
@@ -1103,7 +1201,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4389249544",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1275/1/012015"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1275/1/012015",
+    "research_locations": []
   },
   {
     "judul": "SMORPH Application for Analysis of Landslide Prone Areas in Sirimau District, Ambon City",
@@ -1117,7 +1216,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4320020149",
     "pdf_url": "https://jurnal.uns.ac.id/SHES/article/download/68936/38337",
-    "landing_url": "https://doi.org/10.20961/shes.v5i4.68936"
+    "landing_url": "https://doi.org/10.20961/shes.v5i4.68936",
+    "research_locations": []
   },
   {
     "judul": "Kajian dan Evaluasi Bencana Tanah Longsor di Kecamatan Tanjungsari terhadap RTRW Kabupaten Bogor",
@@ -1131,7 +1231,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4383001252",
     "pdf_url": "https://ejournal2.undip.ac.id/index.php/jwl/article/download/12291/pdf",
-    "landing_url": "http://dx.doi.org/10.14710/jwl.10.1.86-96"
+    "landing_url": "http://dx.doi.org/10.14710/jwl.10.1.86-96",
+    "research_locations": []
   },
   {
     "judul": "CA-Markov Chain Model-based Predictions of Land Cover: A Case Study of Banjarmasin City",
@@ -1145,7 +1246,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4313425882",
     "pdf_url": "https://journal.ugm.ac.id/ijg/article/download/71721/pdf",
-    "landing_url": "https://doi.org/10.22146/ijg.71721"
+    "landing_url": "https://doi.org/10.22146/ijg.71721",
+    "research_locations": []
   },
   {
     "judul": "Luasan dan Kerapatan ekosistem mangrove di Kecamatan Cilamaya Wetan, Kabupaten Karawang",
@@ -1159,7 +1261,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4312942405",
     "pdf_url": "https://jurnal.ugm.ac.id/mgi/article/download/75345/35253",
-    "landing_url": "https://doi.org/10.22146/mgi.75345"
+    "landing_url": "https://doi.org/10.22146/mgi.75345",
+    "research_locations": []
   },
   {
     "judul": "Monitoring Dynamics of Vegetation Cover with the Integration of OBIA and Random Forest Classifier Using Sentinel-2 Multitemporal Satellite Imagery",
@@ -1173,7 +1276,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4205967179",
     "pdf_url": "https://ejournal.undip.ac.id/index.php/geoplanning/article/download/42276/pdf",
-    "landing_url": "https://doi.org/10.14710/geoplanning.8.2.75-84"
+    "landing_url": "https://doi.org/10.14710/geoplanning.8.2.75-84",
+    "research_locations": []
   },
   {
     "judul": "Preliminary Result of Drone UAV Derived Multispectral Bathymetry in Coral Reef Ecosystem: A Case Study of Pemuteran Beach",
@@ -1187,7 +1291,8 @@
     "open_access": false,
     "url": "https://openalex.org/W4302224125",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.18517/ijaseit.12.4.16107"
+    "landing_url": "https://doi.org/10.18517/ijaseit.12.4.16107",
+    "research_locations": []
   },
   {
     "judul": "Spatial Distribution of Coral Reef Degradation with Human Activities in the Coastal Waters of Samatellu Lompo Island, South Sulawesi",
@@ -1201,7 +1306,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4311802213",
     "pdf_url": "https://ejournal.undip.ac.id/index.php/geoplanning/article/download/50597/pdf",
-    "landing_url": "https://doi.org/10.14710/geoplanning.9.2.121-132"
+    "landing_url": "https://doi.org/10.14710/geoplanning.9.2.121-132",
+    "research_locations": []
   },
   {
     "judul": "Sentinel-2 Image Based Analysis of Spatiotemporal Variation of Vegetation Quality in Majalengka Regency, Indonesia",
@@ -1215,7 +1321,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4281633955",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/1030/1/012013/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/1030/1/012013"
+    "landing_url": "https://doi.org/10.1088/1755-1315/1030/1/012013",
+    "research_locations": []
   },
   {
     "judul": "The Spatial Model of Paddy Productivity Based on Environmental Vulnerability in Each Phase of Paddy Planting",
@@ -1229,7 +1336,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4206730176",
     "pdf_url": "https://ejournal.undip.ac.id/index.php/geoplanning/article/download/35790/pdf",
-    "landing_url": "https://doi.org/10.14710/geoplanning.8.2.127-136"
+    "landing_url": "https://doi.org/10.14710/geoplanning.8.2.127-136",
+    "research_locations": []
   },
   {
     "judul": "School Location Analysis by Integrating the Accessibility, Natural and Biological Hazards to Support Equal Access to Education",
@@ -1243,7 +1351,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4200462455",
     "pdf_url": "https://www.mdpi.com/2220-9964/11/1/12/pdf?version=1641436710",
-    "landing_url": "https://doi.org/10.3390/ijgi11010012"
+    "landing_url": "https://doi.org/10.3390/ijgi11010012",
+    "research_locations": []
   },
   {
     "judul": "A spatial study of mangrove ecosystems for abrasion prevention using remote sensing technology in the coastal area of Pandeglang Regency",
@@ -1257,7 +1366,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3171091455",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/771/1/012014/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/771/1/012014"
+    "landing_url": "https://doi.org/10.1088/1755-1315/771/1/012014",
+    "research_locations": []
   },
   {
     "judul": "Mitigating social-ecological risks from the surge in China’s overseas investment: an Indonesian profile",
@@ -1271,7 +1381,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4206714048",
     "pdf_url": "https://link.springer.com/content/pdf/10.1007/s43621-021-00069-0.pdf",
-    "landing_url": "https://doi.org/10.1007/s43621-021-00069-0"
+    "landing_url": "https://doi.org/10.1007/s43621-021-00069-0",
+    "research_locations": []
   },
   {
     "judul": "The validation of water quality parameter algorithm using Landsat 8 and Sentinel-2 image in Palabuhanratu Bay",
@@ -1285,7 +1396,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3202114963",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/846/1/012022/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/846/1/012022"
+    "landing_url": "https://doi.org/10.1088/1755-1315/846/1/012022",
+    "research_locations": []
   },
   {
     "judul": "Spatial Modeling of Potential Lobster Harvest Grounds in Palabuhanratu Bay, West Java, Indonesia",
@@ -1299,7 +1411,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3153661255",
     "pdf_url": "https://www.mdpi.com/2410-3888/6/2/16/pdf?version=1619078170",
-    "landing_url": "https://doi.org/10.3390/fishes6020016"
+    "landing_url": "https://doi.org/10.3390/fishes6020016",
+    "research_locations": []
   },
   {
     "judul": "Analisis Spasial Potensi Ekonomi dengan Fuzzy Overlay di Sekitar Bandara Internasional Jawa Barat",
@@ -1313,7 +1426,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4285322545",
     "pdf_url": "https://ejournal.undip.ac.id/index.php/pwk/article/download/34681/pdf",
-    "landing_url": "https://doi.org/10.14710/pwk.v17i4.34681"
+    "landing_url": "https://doi.org/10.14710/pwk.v17i4.34681",
+    "research_locations": []
   },
   {
     "judul": "PEMANTAUAN UPAYA PELESTARIAN TERUMBU KARANG DI DESA BANGSRING BANYUWANGI SEBAGAI LOKASI EKOWISATA MENGGUNAKAN CITRA PENGINDERAAN JAUH",
@@ -1327,7 +1441,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3153988513",
     "pdf_url": "",
-    "landing_url": "http://doi.org/10.24895/sng.2020.0-0.1194"
+    "landing_url": "http://doi.org/10.24895/sng.2020.0-0.1194",
+    "research_locations": []
   },
   {
     "judul": "PEMANFAATAN METODE SEMI-ANALITIK UNTUK PENENTUAN BATIMETRI MENGGUNAKAN CITRA SATELIT RESOLUSI TINGGI",
@@ -1341,7 +1456,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4410246160",
     "pdf_url": "https://journal.its.ac.id/index.php/inderaja/article/download/3361/2533",
-    "landing_url": "https://doi.org/10.30536/inderaja.v18i1.3361"
+    "landing_url": "https://doi.org/10.30536/inderaja.v18i1.3361",
+    "research_locations": []
   },
   {
     "judul": "Estuary zone based on sea level salinity in Ciletuh Bay, West Java",
@@ -1355,7 +1471,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3120628781",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/623/1/012083/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/623/1/012083"
+    "landing_url": "https://doi.org/10.1088/1755-1315/623/1/012083",
+    "research_locations": []
   },
   {
     "judul": "Strategy for the Alignment of Singapore Flight Information Region Over Indonesian Airspace",
@@ -1369,7 +1486,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3095054534",
     "pdf_url": "https://opentransportationjournal.com/VOLUME/14/PAGE/204/PDF/",
-    "landing_url": "https://doi.org/10.2174/1874447802014010204"
+    "landing_url": "https://doi.org/10.2174/1874447802014010204",
+    "research_locations": []
   },
   {
     "judul": "Spatial Distribution Patterns Analysis of Hotspot in Central Kalimantan using FIMRS MODIS Data",
@@ -1383,7 +1501,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3009224935",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.7454/jglitrop.v4i1.74"
+    "landing_url": "https://doi.org/10.7454/jglitrop.v4i1.74",
+    "research_locations": []
   },
   {
     "judul": "Google earth engine application for estimating changes in water surface area of Lake Toba",
@@ -1397,7 +1516,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3040625560",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/500/1/012028/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/500/1/012028"
+    "landing_url": "https://doi.org/10.1088/1755-1315/500/1/012028",
+    "research_locations": []
   },
   {
     "judul": "Hotspot Distribution Analysis In East Kalimantan Province 2017-2019 to Support Forest and Land Fires Mitigation",
@@ -1411,7 +1531,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3014283836",
     "pdf_url": "https://www.ijoems.com/index.php/ijems/article/download/101/65",
-    "landing_url": "https://doi.org/10.26554/ijems.2020.4.1.28-33"
+    "landing_url": "https://doi.org/10.26554/ijems.2020.4.1.28-33",
+    "research_locations": []
   },
   {
     "judul": "Terrorism vulnerability assessment in Java Island: a spatial multi-criteria analysis approach",
@@ -1425,7 +1546,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3082511131",
     "pdf_url": "https://jurnal.ugm.ac.id/ijg/article/download/45691/pdf",
-    "landing_url": "https://doi.org/10.22146/ijg.45691"
+    "landing_url": "https://doi.org/10.22146/ijg.45691",
+    "research_locations": []
   },
   {
     "judul": "Spatial Dynamics of Tsunami Prone Areas in Pariaman City, West Sumatera",
@@ -1439,7 +1561,8 @@
     "open_access": false,
     "url": "https://openalex.org/W3018406018",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1166/jctn.2020.8828"
+    "landing_url": "https://doi.org/10.1166/jctn.2020.8828",
+    "research_locations": []
   },
   {
     "judul": "Study of Sea Surface Temperature (SST), Does It Affect Coral Reefs?",
@@ -1453,7 +1576,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3089906985",
     "pdf_url": "https://e-journal.unair.ac.id/JIPK/article/download/20316/12297",
-    "landing_url": "https://doi.org/10.20473/jipk.v12i2.20316"
+    "landing_url": "https://doi.org/10.20473/jipk.v12i2.20316",
+    "research_locations": []
   },
   {
     "judul": "Optimization of the Random Forest Algorithm for Multispectral Derived Bathymetry",
@@ -1467,7 +1591,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3168702531",
     "pdf_url": "",
-    "landing_url": "https://journals.sfu.ca/ijg/index.php/journal/article/view/1769"
+    "landing_url": "https://journals.sfu.ca/ijg/index.php/journal/article/view/1769",
+    "research_locations": []
   },
   {
     "judul": "The relationship between night time light and population in 2000 and 2015 in The Java Island",
@@ -1481,7 +1606,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3038297439",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/500/1/012068/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/500/1/012068"
+    "landing_url": "https://doi.org/10.1088/1755-1315/500/1/012068",
+    "research_locations": []
   },
   {
     "judul": "A spatial time series forecasting for mapping the risk of COVID-19 pandemic over Bandung Metropolitan Area, West Java, Indonesia",
@@ -1495,7 +1621,8 @@
     "open_access": false,
     "url": "https://openalex.org/W3093103759",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1117/12.2572536"
+    "landing_url": "https://doi.org/10.1117/12.2572536",
+    "research_locations": []
   },
   {
     "judul": "Paddy Growing Stages Model Based on Vegetation Indices Using Ultra-High Spatial Resolution Images",
@@ -1509,7 +1636,8 @@
     "open_access": false,
     "url": "https://openalex.org/W3017479668",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1166/jctn.2020.8801"
+    "landing_url": "https://doi.org/10.1166/jctn.2020.8801",
+    "research_locations": []
   },
   {
     "judul": "Bathymetry extraction of empirical models using SPOT 7 satellite imagery",
@@ -1523,7 +1651,8 @@
     "open_access": true,
     "url": "https://openalex.org/W3039350778",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/500/1/012063/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/500/1/012063"
+    "landing_url": "https://doi.org/10.1088/1755-1315/500/1/012063",
+    "research_locations": []
   },
   {
     "judul": "PEMETAAN SUMBER DAYA RARE EARTH ELEMENTS (REE) UNTUK BAHAN BAKU INDUSTRI PERTAHANAN DENGAN METODE EKSPLORASI GEOMARINE",
@@ -1537,7 +1666,8 @@
     "open_access": false,
     "url": "https://openalex.org/W3047767722",
     "pdf_url": "",
-    "landing_url": "http://139.255.245.7/index.php/TP/article/download/483/461"
+    "landing_url": "http://139.255.245.7/index.php/TP/article/download/483/461",
+    "research_locations": []
   },
   {
     "judul": "Prediction Model of Land Cover Changes using the Cellular Automata – Markov Chain Affected by the BOCIMI Toll Road in Sukabumi Regency",
@@ -1551,7 +1681,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2997309046",
     "pdf_url": "https://knepublishing.com/index.php/KnE-Engineering/article/download/5860/11250",
-    "landing_url": "https://doi.org/10.18502/keg.v4i3.5860"
+    "landing_url": "https://doi.org/10.18502/keg.v4i3.5860",
+    "research_locations": []
   },
   {
     "judul": "Geomorphology and Landslide-Prone Area in Cisolok District, Sukabumi Regency",
@@ -1565,7 +1696,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2982327981",
     "pdf_url": "https://www.e3s-conferences.org/articles/e3sconf/pdf/2019/51/e3sconf_icenis2019_01005.pdf",
-    "landing_url": "https://doi.org/10.1051/e3sconf/201912501005"
+    "landing_url": "https://doi.org/10.1051/e3sconf/201912501005",
+    "research_locations": []
   },
   {
     "judul": "Variations of Land Surface Temperature and Its Relationship with Land Cover and Changes in IPB Campus, Dramaga Bogor 2013-2018",
@@ -1579,7 +1711,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2982329810",
     "pdf_url": "https://www.e3s-conferences.org/articles/e3sconf/pdf/2019/51/e3sconf_icenis2019_01004.pdf",
-    "landing_url": "https://doi.org/10.1051/e3sconf/201912501004"
+    "landing_url": "https://doi.org/10.1051/e3sconf/201912501004",
+    "research_locations": []
   },
   {
     "judul": "BATHYMETRY EXTRACTION FROM SPOT 7 SATELLITE IMAGERY USING RANDOM FOREST METHODS",
@@ -1593,7 +1726,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2983931879",
     "pdf_url": "http://jurnal.lapan.go.id/index.php/ijreses/article/download/3085/2513",
-    "landing_url": "https://doi.org/10.30536/j.ijreses.2019.v16.a3085"
+    "landing_url": "https://doi.org/10.30536/j.ijreses.2019.v16.a3085",
+    "research_locations": []
   },
   {
     "judul": "Spatial Dynamics Model for Land Carrying Capacity Prediction in Tangerang Selatan City",
@@ -1607,7 +1741,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2982368922",
     "pdf_url": "https://www.e3s-conferences.org/articles/e3sconf/pdf/2019/51/e3sconf_icenis2019_01006.pdf",
-    "landing_url": "https://doi.org/10.1051/e3sconf/201912501006"
+    "landing_url": "https://doi.org/10.1051/e3sconf/201912501006",
+    "research_locations": []
   },
   {
     "judul": "Coastal landscape changes pattern due to natural disasters in Pelabuhanratu District, West Java",
@@ -1621,7 +1756,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2982635186",
     "pdf_url": "https://www.e3s-conferences.org/articles/e3sconf/pdf/2019/51/e3sconf_icenis2019_01007.pdf",
-    "landing_url": "https://doi.org/10.1051/e3sconf/201912501007"
+    "landing_url": "https://doi.org/10.1051/e3sconf/201912501007",
+    "research_locations": []
   },
   {
     "judul": "Detection of rice varieties based on spectral value data using UAV-based images",
@@ -1635,7 +1771,8 @@
     "open_access": false,
     "url": "https://openalex.org/W2998057401",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1117/12.2541473"
+    "landing_url": "https://doi.org/10.1117/12.2541473",
+    "research_locations": []
   },
   {
     "judul": "Modeling of Coastline Change by Viewing Trends from the Abrasion and Accretion Rate in Karawang Regency",
@@ -1649,7 +1786,8 @@
     "open_access": false,
     "url": "https://openalex.org/W3049027112",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1109/icst47872.2019.9166274"
+    "landing_url": "https://doi.org/10.1109/icst47872.2019.9166274",
+    "research_locations": []
   },
   {
     "judul": "Utilization of the Geography Information System to Support Business Enterprises Site Planning of Defense Industry",
@@ -1663,7 +1801,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2970747234",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/313/1/012020/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/313/1/012020"
+    "landing_url": "https://doi.org/10.1088/1755-1315/313/1/012020",
+    "research_locations": []
   },
   {
     "judul": "People in pixels: developing remote sensing-based geodemographic estimation through volunteered geographic information and crowdsourcing",
@@ -1677,7 +1816,8 @@
     "open_access": false,
     "url": "https://openalex.org/W2977718749",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1117/12.2533230"
+    "landing_url": "https://doi.org/10.1117/12.2533230",
+    "research_locations": []
   },
   {
     "judul": "The Spatial Pattern of Rice Productivity Using Sentinel-2A Image in Cariu and Tanjungsari District, Bogor Regency",
@@ -1691,7 +1831,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2997008559",
     "pdf_url": "https://knepublishing.com/index.php/KnE-Engineering/article/download/5883/11270",
-    "landing_url": "https://doi.org/10.18502/keg.v4i3.5883"
+    "landing_url": "https://doi.org/10.18502/keg.v4i3.5883",
+    "research_locations": []
   },
   {
     "judul": "Development of bathymetry extraction model from SPOT 7 satellite image",
@@ -1705,7 +1846,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2947936416",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/284/1/012032/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/284/1/012032"
+    "landing_url": "https://doi.org/10.1088/1755-1315/284/1/012032",
+    "research_locations": []
   },
   {
     "judul": "Spatial Dynamics Model of Land Availability and Level of Income and Education in Parangtritis Coastal Village, Bantul Regency",
@@ -1719,7 +1861,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2998508097",
     "pdf_url": "https://knepublishing.com/index.php/KnE-Engineering/article/download/5854/11244",
-    "landing_url": "https://doi.org/10.18502/keg.v4i3.5854"
+    "landing_url": "https://doi.org/10.18502/keg.v4i3.5854",
+    "research_locations": []
   },
   {
     "judul": "Isu Penyelarasan Flight Information Region di atas Wilayah Natuna",
@@ -1733,7 +1876,8 @@
     "open_access": true,
     "url": "https://openalex.org/W4297881859",
     "pdf_url": "https://journal.itltrisakti.ac.id/index.php/jmtranslog/article/download/273/pdf",
-    "landing_url": "https://doi.org/10.54324/j.mtl.v5i3.273"
+    "landing_url": "https://doi.org/10.54324/j.mtl.v5i3.273",
+    "research_locations": []
   },
   {
     "judul": "DETERMINATION OF THE BEST METHODOLOGY FOR BATHYMETRY MAPPING USING SPOT 6 IMAGERY: A STUDY OF 12 EMPIRICAL ALGORITHMS",
@@ -1747,7 +1891,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2783998044",
     "pdf_url": "http://jurnal.lapan.go.id/index.php/ijreses/article/download/2827/2301",
-    "landing_url": "https://doi.org/10.30536/j.ijreses.2017.v14.a2827"
+    "landing_url": "https://doi.org/10.30536/j.ijreses.2017.v14.a2827",
+    "research_locations": []
   },
   {
     "judul": "ESTIMASI BATIMETRI DARI DATA SPOT 7 STUDI KASUS PERAIRAN GILI MATRA NUSA TENGGARA BARAT",
@@ -1761,7 +1906,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2972844201",
     "pdf_url": "https://journal.its.ac.id/index.php/inderaja/article/download/3342/2515",
-    "landing_url": "https://doi.org/10.30536/inderaja.v15i2.3342"
+    "landing_url": "https://doi.org/10.30536/inderaja.v15i2.3342",
+    "research_locations": []
   },
   {
     "judul": "Benthic Habitat Mapping by Combining Lyzenga’s Optical Model and Relative Water Depth Model in Lintea Island, Southeast Sulawesi",
@@ -1775,7 +1921,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2780716308",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/98/1/012037/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/98/1/012037"
+    "landing_url": "https://doi.org/10.1088/1755-1315/98/1/012037",
+    "research_locations": []
   },
   {
     "judul": "Simulation-based investigation of the generality of Lyzenga's multispectral bathymetry formula in Case-1 coral reef water",
@@ -1789,7 +1936,8 @@
     "open_access": false,
     "url": "https://openalex.org/W2765283879",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1016/j.ecss.2017.10.014"
+    "landing_url": "https://doi.org/10.1016/j.ecss.2017.10.014",
+    "research_locations": []
   },
   {
     "judul": "SATELLITE-DERIVED BATHYMETRY USING RANDOM FOREST ALGORITHM AND WORLDVIEW-2 IMAGERY",
@@ -1803,7 +1951,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2543426110",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.14710/geoplanning.3.2.117-126"
+    "landing_url": "https://doi.org/10.14710/geoplanning.3.2.117-126",
+    "research_locations": []
   },
   {
     "judul": "Evaluating the performance of Lyzenga's water column correction in case-1 coral reef water using a simulated Wolrdview-2 imagery",
@@ -1817,7 +1966,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2564380398",
     "pdf_url": "https://iopscience.iop.org/article/10.1088/1755-1315/47/1/012018/pdf",
-    "landing_url": "https://doi.org/10.1088/1755-1315/47/1/012018"
+    "landing_url": "https://doi.org/10.1088/1755-1315/47/1/012018",
+    "research_locations": []
   },
   {
     "judul": "Lyzenga multispectral bathymetry formula for Indonesian shallow coral reef: evaluation and proposed generalized coefficient",
@@ -1831,7 +1981,8 @@
     "open_access": false,
     "url": "https://openalex.org/W2532828462",
     "pdf_url": "",
-    "landing_url": "https://doi.org/10.1117/12.2240550"
+    "landing_url": "https://doi.org/10.1117/12.2240550",
+    "research_locations": []
   },
   {
     "judul": "Lyzenga multispectral Bathymetry Formula for Shallow Indonesian Coral Reef: evaluation and proposed generalized coefficient",
@@ -1845,7 +1996,8 @@
     "open_access": false,
     "url": "https://openalex.org/W2761404358",
     "pdf_url": "",
-    "landing_url": "http://jglobal.jst.go.jp/en/public/201702241696381461"
+    "landing_url": "http://jglobal.jst.go.jp/en/public/201702241696381461",
+    "research_locations": []
   },
   {
     "judul": "Shallow-Water Benthic Identification Using Multispectral Satellite Imagery: Investigation on the Effects of Improving Noise Correction Method and Spectral Cover",
@@ -1859,7 +2011,8 @@
     "open_access": true,
     "url": "https://openalex.org/W2010154598",
     "pdf_url": "https://www.mdpi.com/2072-4292/6/5/4454/pdf?version=1403137388",
-    "landing_url": "https://doi.org/10.3390/rs6054454"
+    "landing_url": "https://doi.org/10.3390/rs6054454",
+    "research_locations": []
   },
   {
     "judul": "How to Identify Degraded Land for Sustainable Palm Oil in Indonesia",
@@ -1873,7 +2026,8 @@
     "open_access": false,
     "url": "https://openalex.org/W2181662837",
     "pdf_url": "",
-    "landing_url": "http://data.wri.org/POTICO/English_how_to_identify_degraded_land_for_sustainable_palm_oil_in_indonesia.pdf"
+    "landing_url": "http://data.wri.org/POTICO/English_how_to_identify_degraded_land_for_sustainable_palm_oil_in_indonesia.pdf",
+    "research_locations": []
   },
   {
     "judul": "BOTTOM TYPES IDENTIFICATION IN SHALLOW CORAL REEF ECOSYSTEMS USING IMAGERY SATELLITE DATA",
@@ -1887,6 +2041,7 @@
     "open_access": false,
     "url": "https://openalex.org/W1508329192",
     "pdf_url": "",
-    "landing_url": "http://ojs.unud.ac.id/index.php/ECOTROPHIC/article/view/13571/0"
+    "landing_url": "http://ojs.unud.ac.id/index.php/ECOTROPHIC/article/view/13571/0",
+    "research_locations": []
   }
 ]
