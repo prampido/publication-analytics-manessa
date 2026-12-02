@@ -953,7 +953,7 @@
         years.map(year => `<option value="${year}">${year}</option>`).join('');
       typeFilter.innerHTML = '<option value="">Semua jenis</option>' +
         countField('jenis').map(([type]) =>
-          `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`
+          `<option value="${escapeHtml(type)}">${escapeHtml(publicationTypeLabel(type))}</option>`
         ).join('');
     }
 
@@ -1030,6 +1030,20 @@
       return Object.entries(counts).sort((a, b) => b[1] - a[1]);
     }
 
+    function publicationTypeLabel(type) {
+      const labels = {
+        article: 'Artikel jurnal',
+        'conference-paper': 'Makalah konferensi',
+        preprint: 'Naskah prapublikasi',
+        'book-chapter': 'Bab buku',
+        'supplementary-materials': 'Bahan pelengkap',
+        erratum: 'Ralat',
+        report: 'Laporan',
+        book: 'Buku'
+      };
+      return labels[type] || type || 'Tidak diketahui';
+    }
+
     function renderTypes() {
       const data = countField('jenis');
       const max = Math.max(...data.map(([, value]) => value), 1);
@@ -1037,8 +1051,8 @@
       const colors = ['--cyan', '--green', '--yellow', '--purple', '--orange', '--muted']
         .map(name => palette.getPropertyValue(name).trim());
       document.getElementById('typeBars').innerHTML = data.map(([label, value], i) => `
-        <button class="type-bar-button bar-row" type="button" data-publication-type="${escapeHtml(label)}" aria-label="Tampilkan ${value} publikasi jenis ${escapeHtml(label)}">
-          <span class="bar-label"><span>${escapeHtml(label)}</span><strong>${value}</strong></span>
+        <button class="type-bar-button bar-row" type="button" data-publication-type="${escapeHtml(label)}" aria-label="Tampilkan ${value} publikasi jenis ${escapeHtml(publicationTypeLabel(label))}">
+          <span class="bar-label"><span>${escapeHtml(publicationTypeLabel(label))}</span><strong>${value}</strong></span>
           <span class="bar-track"><span class="bar-fill" style="display:block;width:${value/max*100}%;background:${colors[i % colors.length]}"></span></span>
         </button>`).join('');
     }
@@ -1113,7 +1127,7 @@
           <span class="publication-year">${escapeHtml(row.tahun || '-')}</span>
           <span>
             ${publicationLink(row) ? `<a class="publication-title" href="${escapeHtml(publicationLink(row))}" target="_blank" rel="noopener">${escapeHtml(row.judul)}</a>` : `<span class="publication-title">${escapeHtml(row.judul)}</span>`}
-            <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(row.jenis || '-')}<span class="pdf-badge${row.pdf_url ? '' : ' fallback'}">${row.pdf_url ? 'PDF LANGSUNG' : 'HALAMAN ARTIKEL'}</span></div>
+            <div class="publication-meta">${escapeHtml(row.venue || 'Venue tidak tersedia')} · ${escapeHtml(publicationTypeLabel(row.jenis))}<span class="pdf-badge${row.pdf_url ? '' : ' fallback'}">${row.pdf_url ? 'PDF LANGSUNG' : 'HALAMAN ARTIKEL'}</span></div>
           </span>
           <span class="publication-citations">
             <strong>${number(Number(row.sitasi) || 0)}</strong> OpenAlex
