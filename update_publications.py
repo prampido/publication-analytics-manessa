@@ -24,6 +24,12 @@ OPENALEX_API = "https://api.openalex.org"
 SEMANTIC_SCHOLAR_API = "https://api.semanticscholar.org/graph/v1"
 GARUDA_ROOT = "https://garuda.kemdiktisaintek.go.id"
 USER_AGENT = "PublicationDashboardUpdater/1.0"
+# GARUDA drops connections from non-browser clients, so its pages are
+# requested with a regular Chrome user agent.
+GARUDA_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 RETRYABLE_STATUSES = {429, 500, 502, 503, 504}
 
 
@@ -155,7 +161,8 @@ VERIFIED_LINK_OVERRIDES = {
 
 
 def request_bytes(url, accept, data=None):
-    headers = {"Accept": accept, "User-Agent": USER_AGENT}
+    user_agent = GARUDA_USER_AGENT if url.startswith(GARUDA_ROOT) else USER_AGENT
+    headers = {"Accept": accept, "User-Agent": user_agent}
     if data is not None:
         headers["Content-Type"] = "application/json"
     request = Request(
