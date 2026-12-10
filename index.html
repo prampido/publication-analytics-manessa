@@ -74,12 +74,9 @@
     }
     .hero-globe svg { display: block; width: 100%; height: auto; overflow: visible; }
     .globe-surface {
-      transform-box: view-box;
-      transform-origin: center;
-      animation: globe-rotation 100s linear infinite;
     }
     .globe-grid { fill: none; stroke: rgba(192, 220, 199, .17); stroke-width: 1; }
-    .globe-land { fill: rgba(170, 205, 178, .12); stroke: rgba(190, 220, 197, .15); stroke-width: 1; }
+    .globe-land { fill: rgba(170, 205, 178, .16); stroke: rgba(205, 230, 210, .28); stroke-width: .8; stroke-linejoin: round; }
     .globe-surface.has-research-locations > .globe-grid,
     .globe-surface.has-research-locations > .globe-land { display: none; }
     .research-grid { fill: none; stroke: rgba(192, 220, 199, .19); stroke-width: 1; }
@@ -93,9 +90,6 @@
     .research-location-link:hover .research-location-marker,
     .research-location-link:focus .research-location-marker { stroke-width: 2.5; }
     .globe-orbit { fill: none; stroke: rgba(199, 224, 204, .22); stroke-width: 1; }
-    @keyframes globe-rotation {
-      to { transform: rotate(360deg); }
-    }
     .hero-inner { position: relative; z-index: 1; max-width: 1320px; margin: auto; }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .theme-toggle {
@@ -491,7 +485,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; }
-      .globe-surface { animation: none; }
     }
   </style>
 </head>
@@ -511,21 +504,8 @@
         </defs>
         <circle cx="260" cy="260" r="190" fill="url(#globeOcean)" stroke="rgba(204,230,207,.32)" stroke-width="1.2"/>
         <g class="globe-surface" clip-path="url(#globeClip)">
-          <g class="globe-grid">
-            <ellipse cx="260" cy="260" rx="68" ry="190"/>
-            <ellipse cx="260" cy="260" rx="132" ry="190"/>
-            <path d="M78 192 C174 224 346 224 442 192"/>
-            <path d="M70 226 C164 245 356 245 450 226"/>
-            <path d="M70 294 C164 275 356 275 450 294"/>
-            <path d="M78 328 C174 296 346 296 442 328"/>
-          </g>
-          <g class="globe-land">
-            <path d="M112 143 135 126 159 131 176 145 169 161 187 174 180 191 163 202 157 222 143 237 130 218 126 199 114 184 118 165 105 153Z"/>
-            <path d="M165 229 183 233 194 248 185 267 190 284 180 312 169 343 159 329 155 304 147 281 150 259 143 241Z"/>
-            <path d="M204 146 228 132 249 139 269 134 286 144 306 140 326 151 350 148 371 159 393 160 405 177 390 190 370 188 357 201 339 198 323 215 306 205 292 215 278 204 264 219 249 208 235 198 218 194 204 178 190 171Z"/>
-            <path d="M244 211 266 208 282 222 286 242 277 260 270 281 257 305 245 297 237 278 232 259 224 242 229 224Z"/>
-            <path d="M348 267 365 258 384 264 392 276 379 285 361 282 352 277Z"/>
-          </g>
+          <g class="globe-grid"><path id="earthGraticule"/></g>
+          <g class="globe-land"><path id="earthLand"/></g>
           <g id="researchLocationGrid" class="research-grid"></g>
           <g id="researchLocationNodes"></g>
         </g>
@@ -864,6 +844,103 @@
       });
     }
 
+    // Orthographic globe centred on Indonesia, swaying about the polar axis.
+    // Coastlines: Natural Earth 1:50m land (public domain), simplified.
+    function startEarthGlobe() {
+      const landPath = document.getElementById('earthLand');
+      const gridPath = document.getElementById('earthGraticule');
+      const surface = document.querySelector('.globe-surface');
+      if (!landPath || !gridPath) return;
+      const R = 190, C = 260, rad = Math.PI / 180;
+      const homeLongitude = 118, viewLatitude = 4, sway = 32, periodMs = 90000;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const graticule = [];
+      for (let lon = -180; lon < 180; lon += 30) graticule.push(Array.from({ length: 61 }, (_, i) => [lon, -90 + i * 3]));
+      for (let lat = -60; lat <= 60; lat += 30) graticule.push(Array.from({ length: 121 }, (_, i) => [-180 + i * 3, lat]));
+      let rings = [];
+
+      const projector = centerLongitude => {
+        const sinP0 = Math.sin(viewLatitude * rad), cosP0 = Math.cos(viewLatitude * rad);
+        return ([lon, lat]) => {
+          const phi = lat * rad, delta = (lon - centerLongitude) * rad;
+          const cosPhi = Math.cos(phi);
+          return [
+            R * cosPhi * Math.sin(delta),
+            R * (cosP0 * Math.sin(phi) - sinP0 * cosPhi * Math.cos(delta)),
+            sinP0 * Math.sin(phi) + cosP0 * cosPhi * Math.cos(delta)
+          ];
+        };
+      };
+      const xy = (x, y) => `${(C + x).toFixed(1)},${(C - y).toFixed(1)}`;
+
+      const draw = centerLongitude => {
+        const project = projector(centerLongitude);
+        let land = '';
+        rings.forEach(ring => {
+          const points = ring.map(project);
+          const first = points.findIndex(point => point[2] >= 0);
+          if (first < 0) return;
+          // Clip the ring at the horizon (z = 0) and close hidden stretches
+          // with the shorter arc of the globe's outline.
+          const out = [];
+          const horizon = (a, b) => {
+            const t = a[2] / (a[2] - b[2]);
+            const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+            return Math.atan2(y, x);
+          };
+          let exitAngle = null;
+          for (let i = 0; i < points.length; i += 1) {
+            const a = points[(first + i) % points.length];
+            const b = points[(first + i + 1) % points.length];
+            if (a[2] >= 0) out.push(xy(a[0], a[1]));
+            if (a[2] >= 0 && b[2] < 0) {
+              exitAngle = horizon(a, b);
+              out.push(xy(R * Math.cos(exitAngle), R * Math.sin(exitAngle)));
+            } else if (a[2] < 0 && b[2] >= 0 && exitAngle !== null) {
+              const entryAngle = horizon(b, a);
+              let span = entryAngle - exitAngle;
+              span = Math.atan2(Math.sin(span), Math.cos(span));
+              const steps = Math.ceil(Math.abs(span) / (5 * rad));
+              for (let s = 1; s <= steps; s += 1) {
+                const angle = exitAngle + span * s / steps;
+                out.push(xy(R * Math.cos(angle), R * Math.sin(angle)));
+              }
+              exitAngle = null;
+            }
+          }
+          if (out.length > 2) land += 'M' + out.join('L') + 'Z';
+        });
+        let grid = '';
+        graticule.forEach(line => {
+          let pen = false;
+          line.map(project).forEach(([x, y, z]) => {
+            if (z < 0) { pen = false; return; }
+            grid += (pen ? 'L' : 'M') + xy(x, y);
+            pen = true;
+          });
+        });
+        landPath.setAttribute('d', land);
+        gridPath.setAttribute('d', grid);
+      };
+
+      fetch('assets/land.json')
+        .then(response => response.ok ? response.json() : Promise.reject(new Error(response.status)))
+        .then(data => {
+          rings = data.rings || [];
+          if (reduceMotion) { draw(homeLongitude); return; }
+          let last = 0;
+          const tick = now => {
+            if (now - last > 33 && !surface.classList.contains('has-research-locations')) {
+              draw(homeLongitude + sway * Math.sin(now / periodMs * 2 * Math.PI));
+              last = now;
+            }
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        })
+        .catch(() => draw(homeLongitude));
+    }
+
     function exportCSV() {
       const fields = ['judul', 'tahun', 'tanggal', 'jenis', 'venue', 'sjr_quartile', 'sjr_year', 'sjr_status', 'penulis', 'sitasi', 'sitasi_semantic_scholar', 'doi', 'open_access', 'pdf_url', 'landing_url', 'semantic_scholar_url', 'url'];
       const csvEscape = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
@@ -986,6 +1063,7 @@
       }
       render();
       showUpdatedStamp();
+      startEarthGlobe();
     }
 
     function hIndex(rows) {
