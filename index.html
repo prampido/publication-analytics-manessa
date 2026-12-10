@@ -364,27 +364,25 @@
     .sjr-fill[data-quartile="Q3"] { background: var(--yellow); }
     .sjr-fill[data-quartile="Q4"] { background: var(--purple); }
     .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       margin-bottom: 10px;
-      gap: 12px;
+      gap: 10px 12px;
     }
-    .result-summary { display: flex; flex: 0 1 auto; align-items: center; gap: 10px; min-width: 0; }
+    .result-summary { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+    .toolbar-export { min-height: 38px; white-space: nowrap; }
     .result-limit-label { color: var(--muted); font-size: 11px; white-space: nowrap; }
     .result-limit { min-width: 82px; padding: 8px 28px 8px 10px; }
     .toolbar-actions {
-      display: flex;
-      flex: 1 1 660px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
       gap: 8px;
       min-width: 0;
     }
-    .toolbar-actions input { width: auto; min-width: min(220px, 100%); flex: 1 1 220px; }
-    .toolbar-actions .filter-select { min-width: min(125px, 100%); flex: 1 1 125px; }
-    .toolbar-actions .action-button { min-height: 40px; flex: 0 0 auto; }
+    .toolbar-actions input,
+    .toolbar-actions .filter-select { width: 100%; min-width: 0; }
     input {
       width: 300px;
       max-width: 100%;
@@ -474,6 +472,8 @@
       .grid { grid-template-columns: 1.2fr 1fr; }
       .thirds { grid-template-columns: repeat(2, 1fr); }
       .thirds > :last-child { grid-column: 1 / -1; }
+      .toolbar-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .toolbar-actions input { grid-column: 1 / -1; }
     }
     @media (max-width: 720px) {
       header { padding: 48px 20px 48px; }
@@ -490,11 +490,7 @@
       .panel { padding: 17px; }
       .oa-wrap { grid-template-columns: 130px 1fr; }
       .donut { width: 120px; height: 120px; }
-      .toolbar { align-items: stretch; flex-direction: column; }
-      .result-summary { justify-content: space-between; }
-      .toolbar-actions { width: 100%; flex-wrap: wrap; }
-      .toolbar-actions input { min-width: 100%; flex: 1 1 100%; }
-      .filter-select { flex: 1; }
+      .toolbar-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .repository-search-controls { grid-template-columns: 1fr; }
       .publication-row { grid-template-columns: 48px minmax(0, 1fr); gap: 9px; }
       .publication-row.has-sjr { grid-template-columns: 48px minmax(0, 1fr); }
@@ -629,6 +625,7 @@
             <option value="all">Semua</option>
           </select>
         </div>
+        <button class="action-button toolbar-export" type="button" onclick="exportCSV()">Ekspor CSV</button>
         <div class="toolbar-actions">
           <input id="search" type="search" placeholder="Cari judul, venue, atau DOI">
           <select class="filter-select" id="yearFilter" aria-label="Filter tahun">
@@ -650,7 +647,6 @@
             <option value="open">Open Access</option>
             <option value="pdf">PDF</option>
           </select>
-          <button class="action-button" type="button" onclick="exportCSV()">Ekspor CSV</button>
         </div>
       </div>
       <div id="latestList"></div>
