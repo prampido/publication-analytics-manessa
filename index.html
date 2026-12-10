@@ -13,6 +13,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Publication Analytics — Masita Dwi Mandini Manessa</title>
+  <meta name="description" content="Dasbor analitik publikasi ilmiah Masita Dwi Mandini Manessa: produktivitas, sitasi, open access, kuartil SJR, dan daftar publikasi.">
+  <meta name="theme-color" content="#173b34">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Publication Analytics — Masita Dwi Mandini Manessa">
+  <meta property="og:description" content="Produktivitas, sitasi, open access, kuartil SJR, dan daftar publikasi ilmiah.">
+  <meta property="og:url" content="https://prampido.github.io/publication-analytics-manessa/">
+  <meta property="og:image" content="https://prampido.github.io/publication-analytics-manessa/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <script src="assets/chart.umd.min.js"></script>
   <style>
     :root {
@@ -20,7 +31,7 @@
       --panel: #fff;
       --border: #e6e5df;
       --ink: #1b2d29;
-      --muted: #77817c;
+      --muted: #5f6a65;
       --green: #2e7661;
       --cyan: #327b92;
       --yellow: #b57928;
@@ -90,6 +101,8 @@
     .research-location-link:hover .research-location-marker,
     .research-location-link:focus .research-location-marker { stroke-width: 2.5; }
     .globe-orbit { fill: none; stroke: rgba(199, 224, 204, .22); stroke-width: 1; }
+    .site-footer { max-width: 1370px; margin: 0 auto; padding: 4px 24px 34px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .site-footer p { margin: 2px 0; }
     .hero-inner { position: relative; z-index: 1; max-width: 1320px; margin: auto; }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .theme-toggle {
@@ -181,7 +194,10 @@
       box-shadow: var(--shadow);
     }
     .kpi { padding: 17px 19px; }
-    .kpi .label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .kpi.skeleton { min-height: 116px; background: linear-gradient(100deg, var(--panel) 30%, var(--border) 50%, var(--panel) 70%) 0 0 / 250% 100%; animation: skeleton-shine 1.4s ease-in-out infinite; }
+    .kpi.skeleton::before { opacity: .35; }
+    @keyframes skeleton-shine { to { background-position: -150% 0; } }
+    .kpi .label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
     .kpi .value { margin: 8px 0 2px; color: var(--ink); font-size: 36px; font-weight: 750; letter-spacing: -1px; line-height: 1.05; font-variant-numeric: tabular-nums; }
     .kpi small { color: var(--muted); font-size: 11px; }
     .cyan { color: var(--cyan); }
@@ -201,8 +217,8 @@
     }
     .panel h2 {
       margin: 0 0 18px;
-      color: #68756e;
-      font-size: 10px;
+      color: var(--muted);
+      font-size: 11px;
       font-weight: 750;
       letter-spacing: 1.25px;
       text-transform: uppercase;
@@ -216,7 +232,7 @@
       background: radial-gradient(ellipse at 92% 10%, rgba(128, 164, 117, .11), transparent 42%), var(--panel);
     }
     .featured-publication[hidden] { display: none; }
-    .featured-label { color: var(--green); font-size: 9px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; }
+    .featured-label { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; }
     .featured-publication h2 {
       margin: 6px 0;
       color: var(--ink);
@@ -289,15 +305,15 @@
       border-radius: 7px;
       color: var(--green);
       background: #edf4ef;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 750;
     }
     .top-list .title { color: #35423c; line-height: 1.5; }
     .rank-link { color: inherit; text-decoration: none; }
     .rank-link:hover { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
-    .top-list .title small { color: #87918a; font-size: 10px; white-space: nowrap; }
+    .top-list .title small { color: var(--muted); font-size: 11px; white-space: nowrap; }
     .top-list .count { color: var(--ink); font-size: 15px; font-weight: 750; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
-    .top-list .count small { display: block; color: var(--muted); font-size: 9px; font-weight: 600; }
+    .top-list .count small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; }
     .oa-wrap {
       display: grid;
       grid-template-columns: minmax(120px, 150px) 1fr;
@@ -330,14 +346,14 @@
       font-size: 19px;
       font-weight: 800;
     }
-    .oa-center small { margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 600; }
+    .oa-center small { margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 600; }
     .sjr-summary {
       margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
     .sjr-summary h3 { margin: 0 0 4px; color: var(--ink); font-size: 12px; }
-    .sjr-summary-total { margin-bottom: 12px; color: var(--muted); font-size: 10px; }
+    .sjr-summary-total { margin-bottom: 12px; color: var(--muted); font-size: 11px; }
     .sjr-bar-row { margin: 9px 0; }
     .sjr-fill[data-quartile="Q1"] { background: var(--green); }
     .sjr-fill[data-quartile="Q2"] { background: var(--cyan); }
@@ -376,7 +392,7 @@
       outline: none;
     }
     input:focus { border-color: #6b9b88; box-shadow: 0 0 0 3px rgba(46,118,97,.1); }
-    input::placeholder { color: #9aa39d; }
+    input::placeholder { color: #636e69; }
     .action-button {
       padding: 9px 13px;
       border: 1px solid #d5e2d9;
@@ -418,7 +434,7 @@
       border: 1px solid #e4e9e2;
       border-radius: 6px;
       color: var(--muted);
-      font-size: 9px;
+      font-size: 11px;
       text-align: center;
     }
     .publication-sjr strong { color: var(--ink); font-size: 11px; }
@@ -434,7 +450,7 @@
       border-radius: 5px;
       color: #28614e;
       background: #edf4ef;
-      font-size: 9px;
+      font-size: 11px;
       font-weight: 750;
       letter-spacing: .2px;
       vertical-align: 1px;
@@ -444,7 +460,7 @@
     :root[data-theme="dark"] .pdf-badge.fallback { color: #e0c49a; background: #403626; }
     .publication-citations { color: var(--green); text-align: right; font-size: 11px; white-space: nowrap; }
     .publication-citations strong { display: block; font-size: 14px; }
-    .publication-citations small { display: block; color: var(--muted); font-size: 9px; }
+    .publication-citations small { display: block; color: var(--muted); font-size: 11px; }
     .publication-citations a { color: inherit; }
     .empty-state { padding: 24px 0; color: var(--muted); font-size: 13px; text-align: center; }
     @media (max-width: 1050px) {
@@ -485,6 +501,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; }
+      .kpi.skeleton { animation: none; }
     }
   </style>
 </head>
@@ -525,7 +542,9 @@
   </header>
 
   <main>
-    <section class="kpis" id="kpis"></section>
+    <section class="kpis" id="kpis" aria-busy="true">
+      <div class="panel kpi skeleton"></div><div class="panel kpi skeleton"></div><div class="panel kpi skeleton"></div><div class="panel kpi skeleton"></div><div class="panel kpi skeleton"></div>
+    </section>
 
     <div class="grid">
       <section class="panel">
@@ -616,9 +635,12 @@
           </select>
         </div>
       </div>
-      <div id="latestList"></div>
+      <div id="latestList"><div class="empty-state loading-state">Memuat data publikasi…</div></div>
     </section>
   </main>
+  <footer class="site-footer">
+    <p>Sumber data: OpenAlex, Semantic Scholar, GARUDA, dan SCImago Journal Rank. Peta: Natural Earth.</p>
+  </footer>
 
   <script>
     let publications = [];
@@ -1062,6 +1084,7 @@
         publications = await response.json();
       }
       render();
+      document.getElementById('kpis').removeAttribute('aria-busy');
       showUpdatedStamp();
       startEarthGlobe();
     }
