@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "publications.json"
+GARUDA_CACHE_FILE = ROOT / "garuda_records.json"
 SJR_DATA_DIR = ROOT / "sjr"
 AUTHOR_NAME = "Masita Dwi Mandini Manessa"
 GARUDA_AUTHOR_ID = "2733923"
@@ -666,13 +667,20 @@ def main():
     semantic_scholar_records, semantic_scholar_author_id, matched_records = (
         fetch_semantic_scholar_records([*existing, *openalex_records])
     )
+    garuda_from_cache = False
     try:
         garuda_records = fetch_garuda_records()
     except Exception as error:
-        # GARUDA is occasionally unreachable; keep the existing GARUDA entries
-        # and still refresh the other sources instead of failing the whole run.
-        print(f"Warning: GARUDA skipped this run ({error})")
-        garuda_records = []
+        # GARUDA blocks some networks (including GitHub-hosted runners). Reuse
+        # the last successful GARUDA fetch so its links and years keep the same
+        # priority in the merge, and still refresh the other sources.
+        if not GARUDA_CACHE_FILE.exists():
+            print(f"Warning: GARUDA skipped this run ({error})")
+            garuda_records = []
+        else:
+            print(f"Warning: GARUDA unreachable, using cached records ({error})")
+            garuda_records = json.loads(GARUDA_CACHE_FILE.read_text(encoding="utf-8"))
+            garuda_from_cache = True
     known_keys = {
         key
         for record in [*existing, *openalex_records]
@@ -687,6 +695,11 @@ def main():
             except Exception as error:
                 print(f"Warning: GARUDA publish date unavailable for {record['url']} ({error})")
         known_keys.update(keys)
+    if garuda_records and not garuda_from_cache and not args.dry_run:
+        GARUDA_CACHE_FILE.write_text(
+            json.dumps(garuda_records, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     records, added, updated = merge_records(
         existing,
         [*openalex_records, *semantic_scholar_records, *garuda_records],
@@ -696,7 +709,7 @@ def main():
         f"OpenAlex: {len(openalex_records)} records; "
         f"Semantic Scholar: {len(semantic_scholar_records)} records "
         f"(author {semantic_scholar_author_id}, {matched_records} matched); "
-        f"GARUDA: {len(garuda_records)} records; "
+        f"GARUDA: {len(garuda_records)} records{' (cached)' if garuda_from_cache else ''}; "
         f"SJR: {sjr_matched} quartiles matched"
         f"{f', missing CSV years {sjr_missing_years}' if sjr_missing_years else ''}; "
         f"dashboard: {len(existing)} -> {len(records)} (+{added}, {updated} updated)"
