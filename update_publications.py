@@ -10,7 +10,7 @@ import time
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin
 from urllib.request import Request, urlopen
 
@@ -163,14 +163,18 @@ def request_bytes(url, accept, data=None):
         data=data,
         headers=headers,
     )
-    for attempt in range(3):
+    attempts = 4
+    for attempt in range(attempts):
         try:
             with urlopen(request, timeout=45) as response:
                 return response.read()
         except HTTPError as error:
-            if error.code not in RETRYABLE_STATUSES or attempt == 2:
+            if error.code not in RETRYABLE_STATUSES or attempt == attempts - 1:
                 raise
-            time.sleep(2**attempt)
+        except (URLError, ConnectionError, TimeoutError):
+            if attempt == attempts - 1:
+                raise
+        time.sleep(2 ** (attempt + 1))
     raise RuntimeError(f"Unable to fetch {url}")
 
 
@@ -655,7 +659,13 @@ def main():
     semantic_scholar_records, semantic_scholar_author_id, matched_records = (
         fetch_semantic_scholar_records([*existing, *openalex_records])
     )
-    garuda_records = fetch_garuda_records()
+    try:
+        garuda_records = fetch_garuda_records()
+    except Exception as error:
+        # GARUDA is occasionally unreachable; keep the existing GARUDA entries
+        # and still refresh the other sources instead of failing the whole run.
+        print(f"Warning: GARUDA skipped this run ({error})")
+        garuda_records = []
     known_keys = {
         key
         for record in [*existing, *openalex_records]
@@ -665,7 +675,10 @@ def main():
     for record in garuda_records:
         keys = [key for key in record_keys(record) if key]
         if not any(key in known_keys for key in keys):
-            record["tanggal"] = fetch_garuda_publish_date(record["url"])
+            try:
+                record["tanggal"] = fetch_garuda_publish_date(record["url"])
+            except Exception as error:
+                print(f"Warning: GARUDA publish date unavailable for {record['url']} ({error})")
         known_keys.update(keys)
     records, added, updated = merge_records(
         existing,
