@@ -362,7 +362,7 @@
     "jenis": "article",
     "venue": "Scientific Reports",
     "penulis": "Mochamad Iqbal Herwata Putra; Anindya Wirasatriya; Haidar Asyraffauzan; Fahmi Fahmi; Ismail Syakurachman; Abdi Hasan; Hanggar Prasetio; Abraham B. Sianipar; Edy Setyawan; Prabowo Prabowo; Muhammad Subhan Wattiheluw; Arief Edy Handoyo; Muhammad Firdaus Agung Kunto Kurniawan; Mark V. Erdmann; Jatna Supriatna; Masita Dwi Mandini Manessa",
-    "sitasi": 7,
+    "sitasi": 8,
     "doi": "10.1038/s41598-025-20543-3",
     "open_access": true,
     "url": "https://openalex.org/W4415308590",
@@ -711,7 +711,9 @@
     "venue_issn": [
       "0216-6739",
       "2549-516X"
-    ]
+    ],
+    "sitasi_semantic_scholar": 0,
+    "semantic_scholar_url": "https://www.semanticscholar.org/paper/7e61b977b68a1deeaaef1ccc3d8dd211f9ae63f3"
   },
   {
     "judul": "SPATIAL ANALYSIS OF LAND USE AND LAND COVER VARIATIONS AFFECTING TEA PRODUCTION IN GUNUNGMAS PLANTATION THROUGH REMOTE SENSING TECHNIQUES",
@@ -2864,7 +2866,7 @@
     "jenis": "article",
     "venue": "Jurnal Penginderaan Jauh dan Pengolahan Data Citra Digital",
     "penulis": "Kuncoro Teguh Setiawan; Masita Dwi Mandini Manessa; Gathot Winarso; Nanin Anggraini; Gigih Girrastowo; Wikanti Astriningrum; Herianto Herianto; Syamsu Rosid; A. Harsono Supardjo",
-    "sitasi": 6,
+    "sitasi": 7,
     "doi": "10.30536/inderaja.v15i2.3342",
     "open_access": true,
     "url": "https://garuda.kemdiktisaintek.go.id/documents/detail/913982",
